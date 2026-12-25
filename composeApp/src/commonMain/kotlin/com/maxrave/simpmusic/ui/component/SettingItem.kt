@@ -40,7 +40,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
@@ -213,7 +212,7 @@ fun SettingGroup(
                             modifier =
                                 Modifier
                                     .fillMaxWidth()
-                                    .clip(SettingGroupShape)
+                                    .glassDepth(SettingGroupShape, clipWhenDisabled = true)
                                     .background(settingGroupBackground())
                                     .drawWithContent {
                                         // The first row's hairline would sit on the card's own edge, so that strip is

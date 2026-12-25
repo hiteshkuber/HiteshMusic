@@ -45,7 +45,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -80,7 +79,7 @@ fun Chip(
             selected = isSelected,
             // The 1dp uniform rim every small glass control here carries: the default rim lights one
             // side only, which on a chip this small does not show at all.
-            modifier = if (glassBackdrop != null) Modifier.liquidGlass(glassBackdrop, highlight = Highlight(width = 1.dp)) else Modifier,
+            modifier = if (glassBackdrop != null) Modifier.liquidGlass(glassBackdrop, highlight = Highlight(width = 1.dp)) else Modifier.glassDepth(CircleShape, raised = false),
             // outlineVariant, per M3's Aug 2024 chip update: a softer stroke than outline.
             // Glass draws its own rim, so the outline goes.
             borderColor = if (glassBackdrop != null) Color.Transparent else MaterialTheme.colorScheme.outlineVariant,
@@ -151,7 +150,7 @@ fun ExpandableChip(
                                 highlight = Highlight(width = 1.dp, alpha = rim),
                             )
                         } else {
-                            Modifier.clip(CircleShape)
+                            Modifier.glassDepth(CircleShape, raised = false, clipWhenDisabled = true)
                         },
                     ).background(fill, CircleShape)
                     .border(1.dp, outline, CircleShape),

@@ -274,6 +274,7 @@ fun LibraryItem(
                                         .padding(horizontal = 10.dp)
                                         .height(300.dp)
                                         .width(170.dp)
+                                        .glassDepth(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                         .clickable {
                                             val firstQueue: Track = song.toTrack()
                                             viewModel.setQueueData(

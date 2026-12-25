@@ -35,7 +35,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -92,9 +91,7 @@ fun PlayerControlLayout(
                         .background(Color.Transparent)
                         .size(smallIcon.second)
                         .aspectRatio(1f)
-                        .clip(
-                            CircleShape,
-                        )
+                        .glassDepth(CircleShape, clipWhenDisabled = true)
                         .clickable {
                             onUIEvent(UIEvent.Shuffle)
                         },
@@ -126,9 +123,7 @@ fun PlayerControlLayout(
                         .background(Color.Transparent)
                         .size(mediumIcon.second)
                         .aspectRatio(1f)
-                        .clip(
-                            CircleShape,
-                        )
+                        .glassDepth(CircleShape, clipWhenDisabled = true)
                         .clickable {
                             if (controllerState.isPreviousAvailable) {
                                 onUIEvent(UIEvent.Previous)
@@ -151,9 +146,7 @@ fun PlayerControlLayout(
                         .background(Color.Transparent)
                         .size(bigIcon.second)
                         .aspectRatio(1f)
-                        .clip(
-                            CircleShape,
-                        )
+                        .glassDepth(CircleShape, clipWhenDisabled = true)
                         .clickable {
                             onUIEvent(UIEvent.PlayPause)
                         },
@@ -185,9 +178,7 @@ fun PlayerControlLayout(
                         .background(Color.Transparent)
                         .size(mediumIcon.second)
                         .aspectRatio(1f)
-                        .clip(
-                            CircleShape,
-                        )
+                        .glassDepth(CircleShape, clipWhenDisabled = true)
                         .clickable {
                             if (controllerState.isNextAvailable) {
                                 onUIEvent(UIEvent.Next)
@@ -209,9 +200,7 @@ fun PlayerControlLayout(
                     Modifier
                         .size(smallIcon.second)
                         .aspectRatio(1f)
-                        .clip(
-                            CircleShape,
-                        )
+                        .glassDepth(CircleShape, clipWhenDisabled = true)
                         .clickable {
                             onUIEvent(UIEvent.Repeat)
                         },

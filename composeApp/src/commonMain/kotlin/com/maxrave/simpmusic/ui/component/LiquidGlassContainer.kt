@@ -353,8 +353,13 @@ fun Modifier.drawInteractiveGlass(
     // tuned for controls and would bend a whole sheet. Null keeps the default.
     lensHeight: Dp? = null,
     lensAmount: Dp? = null,
-    // iOS 27's darkened edge around glass; null draws none, as before.
-    innerShadow: InnerShadow? = null,
+    // Recess the rim of floating controls. Sheets supply a wider shadow.
+    innerShadow: InnerShadow? =
+        InnerShadow(
+            radius = 5.dp,
+            offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp),
+            color = Color.Black.copy(alpha = if (isDark) 0.26f else 0.14f),
+        ),
 ): Modifier =
     this
         .drawBackdrop(

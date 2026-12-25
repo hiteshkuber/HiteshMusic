@@ -202,6 +202,7 @@ fun SongFullWidthItems(
             modifier =
                 modifier
                     .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+                    .glassRow(forceDark)
                     .background(
                         if (isSelected) seed.copy(alpha = 0.18f) else Color.Transparent,
                     ).combinedClickable(
@@ -443,6 +444,7 @@ fun SuggestItems(
     Box(
         modifier =
             Modifier
+                .glassRow(forceDark)
                 .clickable {
                     if (onClickListener != null) {
                         onClickListener()
@@ -585,6 +587,7 @@ fun PlaylistFullWidthItems(
     Box(
         modifier =
             modifier
+                .glassRow(forceDark)
                 .clickable {
                     onClickListener?.invoke()
                 }.animateContentSize(),
@@ -771,6 +774,7 @@ fun ArtistFullWidthItems(
         }
     Box(
         modifier
+            .glassRow(forceDark)
             .clickable {
                 onClickListener?.invoke()
             },

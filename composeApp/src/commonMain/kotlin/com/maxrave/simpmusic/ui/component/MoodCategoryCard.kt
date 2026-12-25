@@ -70,7 +70,7 @@ fun MoodCategoryCard(
             modifier
                 .fillMaxWidth()
                 .aspectRatio(2f)
-                .clip(RoundedCornerShape(10.dp))
+                .glassDepth(RoundedCornerShape(10.dp), clipWhenDisabled = true)
                 .angledGradientBackground(
                     colors = playlistTitleGradient(title),
                     degrees = 45f,

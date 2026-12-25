@@ -49,7 +49,7 @@ fun SearchTextField(
     TextField(
         value = query,
         onValueChange = onQueryChange,
-        modifier = modifier,
+        modifier = modifier.glassDepth(shape),
         singleLine = true,
         shape = shape,
         textStyle = typo().labelMedium.copy(color = MaterialTheme.colorScheme.onSurface),

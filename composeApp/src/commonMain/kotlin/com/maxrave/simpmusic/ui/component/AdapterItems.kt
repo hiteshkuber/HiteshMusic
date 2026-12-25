@@ -649,7 +649,7 @@ fun HomeItemContentPlaylist(
             .then(hoverModifier)
             .wrapContentSize()
             .focusable(true)
-            .clip(RoundedCornerShape(8.dp))
+            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
@@ -912,7 +912,7 @@ fun QuickPicksItem(
                 .wrapContentHeight()
                 .width(widthDp - 30.dp)
                 .focusable(true)
-                .clip(RoundedCornerShape(8.dp))
+                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
@@ -1037,7 +1037,7 @@ fun HomeItemSong(
                 .then(hoverModifier)
                 .fillMaxSize()
                 .focusable(true)
-                .clip(RoundedCornerShape(8.dp))
+                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
@@ -1148,7 +1148,7 @@ fun HomeItemVideo(
             .then(hoverModifier)
             .fillMaxSize()
             .focusable(true)
-            .clip(RoundedCornerShape(8.dp))
+            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
@@ -1267,7 +1267,7 @@ fun HomeItemArtist(
         Modifier
             .fillMaxSize()
             .focusable(true)
-            .clip(RoundedCornerShape(8.dp))
+            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
             .clickable {
                 onClick()
             },
@@ -1386,7 +1386,7 @@ fun ItemVideoChart(
         Modifier
             .wrapContentSize()
             .focusable(true)
-            .clip(RoundedCornerShape(8.dp))
+            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
             .clickable {
                 onClick()
             },
@@ -1486,7 +1486,7 @@ fun ItemArtistChart(
         Modifier
             .wrapContentSize()
             .focusable(true)
-            .clip(RoundedCornerShape(8.dp))
+            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
             .clickable {
                 onClick()
             },
@@ -1587,7 +1587,7 @@ fun ItemTrackChart(
             Modifier
                 .wrapContentSize()
                 .focusable(true)
-                .clip(RoundedCornerShape(8.dp))
+                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
                 .clickable {
                     onClick()
                 },

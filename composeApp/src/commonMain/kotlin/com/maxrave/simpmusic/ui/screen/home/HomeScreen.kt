@@ -20,6 +20,7 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDepth
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.ktorext.getEngine
@@ -96,7 +97,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -1282,7 +1282,7 @@ private fun AccountAvatar(
     val avatarModifier =
         Modifier
             .size(size)
-            .clip(CircleShape)
+            .glassDepth(CircleShape, clipWhenDisabled = true)
             .then(modifier)
     if (signedIn && !thumbnailUrl.isNullOrBlank()) {
         AsyncImage(
