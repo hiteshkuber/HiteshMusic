@@ -1373,6 +1373,7 @@ fun SettingScreen(
                             smallSubtitle = true,
                             switch = (useSystemFont to { viewModel.setSystemFont(it) }),
                         )
+                        com.maxrave.simpmusic.ui.theme.FontPicker { viewModel.setSystemFont(false) }
                         val textSizeLabels =
                             listOf(
                                 TextSize.SMALL to stringResource(Res.string.text_size_small),
