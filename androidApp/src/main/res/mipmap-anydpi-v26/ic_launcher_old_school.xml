@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for HiteshMusic by hiteshkuber. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ic_launcher_old_school_background"/>
-    <foreground android:drawable="@mipmap/ic_launcher_old_school_foreground"/>
-    <monochrome android:drawable="@drawable/monochrome"/>
+    <background android:drawable="@color/hm_old_school"/>
+    <foreground android:drawable="@drawable/hm_old_school"/>
+    <monochrome android:drawable="@drawable/hm_old_school"/>
 </adaptive-icon>

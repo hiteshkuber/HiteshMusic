@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -195,7 +196,7 @@ internal fun ShareCardSignature(
         }
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text = "SimpMusic",
+            text = "HiteshMusic",
             color = content.copy(alpha = 0.68f),
             fontSize = 10.sp,
             fontWeight = FontWeight.Medium,
