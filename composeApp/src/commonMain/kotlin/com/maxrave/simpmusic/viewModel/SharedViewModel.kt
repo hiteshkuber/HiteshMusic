@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -613,7 +614,19 @@ class SharedViewModel(
     }
 
     init {
-        startUsageStatistics()
+        // Only default an unset preference. An explicit pause survives restarts.
+        viewModelScope.launch {
+            with(dataStoreManager) {
+                if (getString("local_tracking_enabled").first() == null) setLocalTrackingEnabled(true)
+                if (sendBackToGoogle.first() == TRUE) setSendBackToGoogle(false)
+                if (lastfmScrobbleEnabled.first() == TRUE) setLastfmScrobbleEnabled(false)
+                if (listenBrainzScrobbleEnabled.first() == TRUE) setListenBrainzScrobbleEnabled(false)
+                if (librefmScrobbleEnabled.first() == TRUE) setLibrefmScrobbleEnabled(false)
+                if (tealScrobbleEnabled.first() == TRUE) setTealScrobbleEnabled(false)
+                if (tealStatusEnabled.first() == TRUE) setTealStatusEnabled(false)
+                if (richPresenceEnabled.first() == TRUE) setRichPresenceEnabled(false)
+            }
+        }
         // Why a cast to a TV or speaker on the network ended on its own.
         viewModelScope.launch {
             RemoteOutputs.failures.collect { failure ->
@@ -2544,6 +2557,10 @@ class SharedViewModel(
     fun getTextSize(): Flow<TextSize> = dataStoreManager.getString(TEXT_SIZE_KEY).map { it.toTextSize() }
 
     fun getLocalTrackingEnabled() = dataStoreManager.localTrackingEnabled
+
+    fun enableLocalHistory() {
+        viewModelScope.launch { dataStoreManager.setLocalTrackingEnabled(true) }
+    }
 
     // Drives the Mix for you tab: YouTube hands an anonymous session no mixes at all.
     fun getYouTubeLoggedIn() = dataStoreManager.loggedIn

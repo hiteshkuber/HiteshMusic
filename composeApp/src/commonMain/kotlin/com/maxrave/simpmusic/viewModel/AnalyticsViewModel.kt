@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -42,13 +43,11 @@ import com.maxrave.domain.utils.Resource
 import com.maxrave.simpmusic.viewModel.base.BaseViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.lastOrNull
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DatePeriod
@@ -72,16 +71,6 @@ class AnalyticsViewModel(
     private val _analyticsUIState: MutableStateFlow<AnalyticsUiState> =
         MutableStateFlow(AnalyticsUiState())
     val analyticsUIState: StateFlow<AnalyticsUiState> get() = _analyticsUIState.asStateFlow()
-
-    /**
-     * The signed-in YouTube account's name, printed on the listening receipt; null when signed out.
-     * The same key Home reads its account name from — sign-in, account switch and sign-out keep it.
-     */
-    val accountName: StateFlow<String?> =
-        dataStoreManager
-            .getString("AccountName")
-            .map { name -> name?.takeIf { it.isNotBlank() } }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     // One job per top list, cancelled before its replacement starts. Each loader collects a flow
     // inside its own launch, and nothing used to stop the previous one: step back two periods
@@ -158,6 +147,16 @@ class AnalyticsViewModel(
             val start = end.minus(DatePeriod(days = length - 1))
             start.atTime(0, 0) to end.atTime(23, 59, 59)
         }
+    }
+
+    fun refreshLocalHistory() {
+        if (rangePinned || _analyticsUIState.value.periodStart == null) return
+        _analyticsUIState.update { it.copy(listeningYear = LocalResource.Loading()) }
+        getScrobblesCount()
+        getArtistCount()
+        getTotalListenTime()
+        getRecentlyRecord()
+        loadPeriod()
     }
 
     private fun loadPeriod() {
@@ -398,12 +397,8 @@ class AnalyticsViewModel(
                             val song = songRepository.getSongById(event.videoId).lastOrNull() ?: return@mapNotNull null
                             event to song
                         }.let {
-                            if (it.isNotEmpty()) {
-                                _analyticsUIState.update { state ->
-                                    state.copy(
-                                        recentlyRecord = LocalResource.Success(it),
-                                    )
-                                }
+                            _analyticsUIState.update { state ->
+                                state.copy(recentlyRecord = LocalResource.Success(it))
                             }
                         }
                 }

@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -125,7 +126,7 @@ fun AppNavigationGraph(
                 onScrolling = onScrolling,
             )
         }
-        // Only reachable as a tab while local tracking is enabled.
+        // Analytics offers local history setup before loading the dashboard.
         // ForceDarkContent for the same reason as album/playlist/artist: the page background comes
         // from the artwork via toImmersiveBackground(), which always lands dark, so the light
         // theme's dark-on-light text and icons would be unreadable on it.
@@ -179,15 +180,6 @@ fun AppNavigationGraph(
         listScreenGraph(
             innerPadding = innerPadding,
             navController = navController,
-        )
-        // Login screen graph
-        loginScreenGraph(
-            innerPadding = innerPadding,
-            navController = navController,
-            hideBottomBar = hideNavBar,
-            showBottomBar = {
-                showNavBar(false)
-            },
         )
     }
 }

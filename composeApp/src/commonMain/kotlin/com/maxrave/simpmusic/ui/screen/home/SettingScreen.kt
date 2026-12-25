@@ -36,7 +36,6 @@ import simpmusic.composeapp.generated.resources.teal
 import simpmusic.composeapp.generated.resources.librefm
 import simpmusic.composeapp.generated.resources.scrobbling_summary_none
 import simpmusic.composeapp.generated.resources.scrobbling
-import com.maxrave.simpmusic.ui.navigation.destination.home.ScrobblingDestination
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -156,8 +155,6 @@ import com.maxrave.simpmusic.expect.AppIconStyle
 import com.maxrave.simpmusic.expect.currentAppIcon
 import com.maxrave.simpmusic.expect.setAppIcon
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
-import com.maxrave.simpmusic.expect.ui.LibrarySyncDialog
-import com.maxrave.simpmusic.expect.ui.LoginSyncDialog
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
 import com.maxrave.simpmusic.expect.ui.syncedAgo
 import com.maxrave.simpmusic.expect.ui.filePickerResult
@@ -205,10 +202,7 @@ import com.maxrave.simpmusic.ui.icon.PlaylistAdd
 import com.maxrave.simpmusic.ui.icon.SimpIcons
 import com.maxrave.simpmusic.ui.navigation.destination.home.AppLogDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.CreditDestination
-import com.maxrave.simpmusic.ui.navigation.destination.login.DiscordLoginDestination
-import com.maxrave.simpmusic.ui.navigation.destination.login.LastfmLoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination
-import com.maxrave.simpmusic.ui.navigation.destination.login.SpotifyLoginDestination
 import com.maxrave.simpmusic.ui.theme.md_theme_dark_primary
 import com.maxrave.simpmusic.ui.theme.parseThemeColorHex
 import com.maxrave.simpmusic.ui.theme.typo
@@ -460,9 +454,7 @@ import simpmusic.composeapp.generated.resources.limit_player_cache
 import simpmusic.composeapp.generated.resources.listening_history
 import simpmusic.composeapp.generated.resources.local_tracking_description
 import simpmusic.composeapp.generated.resources.local_tracking_title
-import simpmusic.composeapp.generated.resources.log_in_to_discord
 import simpmusic.composeapp.generated.resources.log_in_to_lastfm
-import simpmusic.composeapp.generated.resources.log_in_to_spotify
 import simpmusic.composeapp.generated.resources.log_out
 import simpmusic.composeapp.generated.resources.log_out_from_discord
 import simpmusic.composeapp.generated.resources.log_out_from_lastfm
@@ -866,18 +858,12 @@ fun SettingScreen(
     var showYouTubeAccountDialog by rememberSaveable {
         mutableStateOf(false)
     }
-    var showLoginSyncDialog by rememberSaveable {
-        mutableStateOf(false)
-    }
-    var showLibrarySyncDialog by rememberSaveable {
-        mutableStateOf(false)
-    }
     var showThirdPartyLibraries by rememberSaveable {
         mutableStateOf(false)
     }
 
-    LaunchedEffect(true) {
-        viewModel.getAllGoogleAccount()
+    LaunchedEffect(loggedIn) {
+        if (loggedIn == DataStoreManager.TRUE) viewModel.getAllGoogleAccount()
     }
 
     LaunchedEffect(true) {
@@ -984,53 +970,14 @@ fun SettingScreen(
                             onClick = { tipCoordinator.showAgain() },
                         )
                     }
-                    // Above every section, and inside item 0 rather than an item of its own, for the
-                    // glow reason above.
                     SettingGroup(
-                        title = stringResource(Res.string.login_sync_section),
+                        title = "Local profile",
                         modifier = Modifier.onSizeChanged { devicesGroupHeightPx = it.height },
                     ) {
-                        val syncPeer = librarySyncState.peers.firstOrNull()
-                        FeatureTip("settings_devices") {
-                            SettingItem(
-                                title =
-                                    stringResource(
-                                        if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) Res.string.login_sync_android_title else Res.string.login_sync_desktop_title,
-                                    ),
-                                subtitle =
-                                    when {
-                                        getPlatform() != Platform.Android && getPlatform() != Platform.iOS -> stringResource(Res.string.login_sync_desktop_description)
-                                        syncPeer != null -> stringResource(Res.string.library_sync_send_logins_paired, syncPeer.name)
-                                        else -> stringResource(Res.string.login_sync_android_description)
-                                    },
-                                onClick = { showLoginSyncDialog = true },
-                            )
-                        }
                         SettingItem(
-                            title = stringResource(Res.string.library_sync_title),
-                            subtitle =
-                                when {
-                                    librarySyncState.problem == LibrarySyncProblem.WINDOWS_PUBLIC_NETWORK -> {
-                                        stringResource(Res.string.library_sync_windows_public)
-                                    }
-
-                                    syncPeer == null -> {
-                                        stringResource(
-                                            if (getPlatform() == Platform.Android || getPlatform() == Platform.iOS) {
-                                                Res.string.library_sync_not_paired_android
-                                            } else {
-                                                Res.string.library_sync_not_paired_desktop
-                                            },
-                                        )
-                                    }
-
-                                    else -> {
-                                        val names = librarySyncState.peers.joinToString { it.name }
-                                        librarySyncState.lastSyncAt?.let { stringResource(Res.string.library_sync_peer_synced, names, syncedAgo(it)) }
-                                            ?: stringResource(Res.string.library_sync_peer_not_synced, names)
-                                    }
-                                },
-                            onClick = { showLibrarySyncDialog = true },
+                            title = "My listening insights",
+                            subtitle = "History is stored in this app on this device",
+                            onClick = { navController.navigate(com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination) },
                         )
                     }
                     SettingGroup(title = stringResource(Res.string.user_interface)) {
@@ -1408,14 +1355,16 @@ fun SettingScreen(
             }
             item(key = "content") {
                 SettingGroup(title = stringResource(Res.string.content)) {
-                    SettingItem(
-                        title = stringResource(Res.string.youtube_account),
-                        subtitle = stringResource(Res.string.manage_your_youtube_accounts),
-                        onClick = {
-                            viewModel.getAllGoogleAccount()
-                            showYouTubeAccountDialog = true
-                        },
-                    )
+                    if (loggedIn == DataStoreManager.TRUE) {
+                        SettingItem(
+                            title = stringResource(Res.string.youtube_account),
+                            subtitle = stringResource(Res.string.manage_your_youtube_accounts),
+                            onClick = {
+                                viewModel.getAllGoogleAccount()
+                                showYouTubeAccountDialog = true
+                            },
+                        )
+                    }
                     SettingItem(
                         title = stringResource(Res.string.language),
                         subtitle = SUPPORTED_LANGUAGE.getLanguageFromCode(language ?: "en-US"),
@@ -1606,43 +1555,10 @@ fun SettingScreen(
                         onClick = { showBlockedContent = true },
                     )
                     SettingItem(
-                        title = stringResource(Res.string.sync_follow_to_youtube),
-                        subtitle = stringResource(Res.string.sync_follow_to_youtube_description),
-                        smallSubtitle = true,
-                        switch = (syncFollowToYouTube to { viewModel.setSyncFollowToYouTube(it) }),
-                        // Writing to someone's YouTube account needs a session, so the row is dead
-                        // while signed out. Clearing the stored flag is NOT done from here: the reset
-                        // belongs to the logout itself (SettingsViewModel.setUsedAccount /
-                        // logOutAllYouTube), which runs whether or not Settings is ever opened.
-                        isEnable = loggedIn == DataStoreManager.TRUE,
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.send_back_listening_data_to_google),
-                        subtitle =
-                            stringResource(
-                                Res.string
-                                    .upload_your_listening_history_to_youtube_music_server_it_will_make_yt_music_recommendation_system_better_working_only_if_logged_in,
-                            ),
-                        smallSubtitle = true,
-                        switch = (sendData to { viewModel.setSendBackToGoogle(it) }),
-                    )
-                    SettingItem(
                         title = stringResource(Res.string.play_explicit_content),
                         subtitle = stringResource(Res.string.play_explicit_content_description),
                         switch = (explicitContentEnabled to { viewModel.setExplicitContentEnabled(it) }),
                     )
-                    SettingItem(
-                        title = stringResource(Res.string.keep_your_youtube_playlist_offline),
-                        subtitle = stringResource(Res.string.keep_your_youtube_playlist_offline_description),
-                        switch = (keepYoutubePlaylistOffline to { viewModel.setKeepYouTubePlaylistOffline(it) }),
-                    )
-                    /*
-                    SettingItem(
-                        title = stringResource(Res.string.combine_local_and_youtube_liked_songs),
-                        subtitle = stringResource(Res.string.combine_local_and_youtube_liked_songs_description),
-                        switch = (combineLocalAndYouTubeLiked to { viewModel.setCombineLocalAndYouTubeLiked(it) })
-                    )
-                     */
                     FeatureTip("settings_network") {
                         SettingItem(
                             title = stringResource(Res.string.offline_only),
@@ -2538,104 +2454,27 @@ fun SettingScreen(
                     )
                 }
             }
-            item(key = "spotify") {
-                SettingGroup(title = stringResource(Res.string.spotify)) {
-                    SettingItem(
-                        // The title follows the state: a row that still reads "Log in" while logged in
-                        // gives no clue that tapping it signs you out.
-                        title =
-                            if (spotifyLoggedIn) {
-                                stringResource(Res.string.log_out_from_spotify)
-                            } else {
-                                stringResource(Res.string.log_in_to_spotify)
-                            },
-                        subtitle =
-                            if (spotifyLoggedIn) {
-                                stringResource(Res.string.logged_in)
-                            } else {
-                                stringResource(Res.string.intro_login_to_spotify)
-                            },
-                        onClick = {
-                            if (spotifyLoggedIn) {
-                                viewModel.confirmLogOut(
-                                    confirmLabel = runBlocking { getString(Res.string.log_out_from_spotify) },
-                                ) { viewModel.setSpotifyLogIn(false) }
-                            } else {
-                                navController.navigate(SpotifyLoginDestination)
-                            }
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.enable_spotify_lyrics),
-                        subtitle = stringResource(Res.string.spotify_lyrícs_info),
-                        switch = (spotifyLyrics to { viewModel.setSpotifyLyrics(it) }),
-                        isEnable = spotifyLoggedIn,
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.enable_canvas),
-                        subtitle = stringResource(Res.string.canvas_info),
-                        switch = (spotifyCanvas to { viewModel.setSpotifyCanvas(it) }),
-                        isEnable = spotifyLoggedIn,
-                    )
-                    // Sits with the canvas because it replaces it, but carries no isEnable: the two
-                    // rows above need a Spotify session and this one needs no account at all, so
-                    // gating it on spotifyLoggedIn would lock it away from the users it works for.
+            item(key = "artwork") {
+                SettingGroup(title = stringResource(Res.string.enable_animated_artwork)) {
                     SettingItem(
                         title = stringResource(Res.string.enable_animated_artwork),
                         subtitle = stringResource(Res.string.animated_artwork_info),
                         switch = (amAnimatedArtwork to { viewModel.setAMAnimatedArtwork(it) }),
                     )
-                }
-            }
-            item(key = "discord") {
-                SettingGroup(title = stringResource(Res.string.discord_integration)) {
-                    SettingItem(
-                        title =
-                            if (discordLoggedIn) {
-                                stringResource(Res.string.log_out_from_discord)
-                            } else {
-                                stringResource(Res.string.log_in_to_discord)
-                            },
-                        subtitle =
-                            if (discordLoggedIn) {
-                                stringResource(Res.string.logged_in)
-                            } else {
-                                stringResource(Res.string.intro_login_to_discord)
-                            },
-                        onClick = {
-                            if (discordLoggedIn) {
-                                viewModel.confirmLogOut(
-                                    confirmLabel = runBlocking { getString(Res.string.log_out_from_discord) },
-                                ) { viewModel.logOutDiscord() }
-                            } else {
-                                navController.navigate(DiscordLoginDestination)
+                    // Keep sign-out available to anyone upgrading with an existing session.
+                    if (spotifyLoggedIn) {
+                        SettingItem(title = stringResource(Res.string.log_out_from_spotify), subtitle = "", onClick = {
+                            viewModel.confirmLogOut(confirmLabel = runBlocking { getString(Res.string.log_out_from_spotify) }) {
+                                viewModel.setSpotifyLogIn(false)
                             }
-                        },
-                    )
-                    SettingItem(
-                        title = stringResource(Res.string.enable_rich_presence),
-                        subtitle = stringResource(Res.string.rich_presence_info),
-                        switch = (richPresenceEnabled to { viewModel.setDiscordRichPresenceEnabled(it) }),
-                        isEnable = discordLoggedIn,
-                    )
-                }
-            }
-            // Last.fm, ListenBrainz, Libre.fm and teal.fm live on their own page, as Media quality does.
-            item(key = "scrobbling") {
-                SettingGroup(title = stringResource(Res.string.scrobbling)) {
-                    val connected =
-                        listOfNotNull(
-                            stringResource(Res.string.lastfm_integration).takeIf { viewModel.lastfmAvailable && lastfmLoggedIn },
-                            stringResource(Res.string.listenbrainz).takeIf { listenBrainzLoggedIn },
-                            stringResource(Res.string.librefm).takeIf { librefmUsername.isNotEmpty() },
-                            stringResource(Res.string.teal).takeIf { tealHandle.isNotEmpty() },
-                        )
-                    FeatureTip("settings_scrobbling") {
-                        SettingItem(
-                            title = stringResource(Res.string.scrobbling),
-                            subtitle = connected.joinToString(" · ").ifEmpty { stringResource(Res.string.scrobbling_summary_none) },
-                            onClick = { navController.navigate(ScrobblingDestination) },
-                        )
+                        })
+                    }
+                    if (discordLoggedIn) {
+                        SettingItem(title = stringResource(Res.string.log_out_from_discord), subtitle = "", onClick = {
+                            viewModel.confirmLogOut(confirmLabel = runBlocking { getString(Res.string.log_out_from_discord) }) {
+                                viewModel.logOutDiscord()
+                            }
+                        })
                     }
                 }
             }
@@ -3430,12 +3269,6 @@ fun SettingScreen(
             },
         )
     }
-    if (showLoginSyncDialog) {
-        LoginSyncDialog(onDismiss = { showLoginSyncDialog = false })
-    }
-    if (showLibrarySyncDialog) {
-        LibrarySyncDialog(onDismiss = { showLibrarySyncDialog = false })
-    }
     if (showYouTubeAccountDialog) {
         BasicAlertDialog(
             onDismissRequest = { },
@@ -3587,13 +3420,6 @@ fun SettingScreen(
                                         dismiss = runBlocking { getString(Res.string.cancel) },
                                     ),
                                 )
-                            }
-                            ActionButton(
-                                icon = SimpIcons.PlaylistAdd,
-                                text = Res.string.add_an_account,
-                            ) {
-                                showYouTubeAccountDialog = false
-                                navController.navigate(LoginDestination)
                             }
                         }
                     }

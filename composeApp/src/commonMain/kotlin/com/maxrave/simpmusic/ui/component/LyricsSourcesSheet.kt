@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -18,6 +19,7 @@
  */
 
 package com.maxrave.simpmusic.ui.component
+import simpmusic.composeapp.generated.resources.unavailable
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -76,7 +78,6 @@ import simpmusic.composeapp.generated.resources.Res
 import simpmusic.composeapp.generated.resources.better_lyrics
 import simpmusic.composeapp.generated.resources.kugou
 import simpmusic.composeapp.generated.resources.line_synced
-import simpmusic.composeapp.generated.resources.log_in_to_spotify_first
 import simpmusic.composeapp.generated.resources.lrc_red
 import simpmusic.composeapp.generated.resources.lrclib
 import simpmusic.composeapp.generated.resources.lyrics_sources
@@ -141,7 +142,7 @@ fun LyricsSourcesSheet(
                                 subtitle =
                                     stringResource(
                                         when {
-                                            needsLogin -> Res.string.log_in_to_spotify_first
+                                            needsLogin -> Res.string.unavailable
                                             row.source.hasWordTimes -> Res.string.rich_synced
                                             else -> Res.string.line_synced
                                         },

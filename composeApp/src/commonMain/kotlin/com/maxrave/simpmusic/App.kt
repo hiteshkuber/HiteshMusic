@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -121,7 +122,6 @@ import com.maxrave.simpmusic.ui.navigation.destination.library.MixForYouDestinat
 import com.maxrave.simpmusic.ui.navigation.destination.list.AlbumDestination
 import com.maxrave.simpmusic.ui.navigation.destination.list.ArtistDestination
 import com.maxrave.simpmusic.ui.navigation.destination.list.PlaylistDestination
-import com.maxrave.simpmusic.ui.navigation.destination.login.LoginDestination
 import com.maxrave.simpmusic.ui.navigation.destination.player.FullscreenDestination
 import com.maxrave.simpmusic.ui.navigation.destination.search.SearchDestination
 import com.maxrave.simpmusic.ui.navigation.graph.AppNavigationGraph
@@ -180,7 +180,6 @@ import simpmusic.composeapp.generated.resources.update_available
 import simpmusic.composeapp.generated.resources.update_message
 import simpmusic.composeapp.generated.resources.yes
 import simpmusic.composeapp.generated.resources.youtube_session_expired_message
-import simpmusic.composeapp.generated.resources.youtube_session_expired_sign_in
 import simpmusic.composeapp.generated.resources.youtube_session_expired_title
 import kotlin.time.ExperimentalTime
 
@@ -217,9 +216,8 @@ fun App(
     LaunchedEffect(liquidGlassTint) { LiquidGlassLook.tint = liquidGlassTint }
     val systemFont by viewModel.getSystemFont().collectAsStateWithLifecycle(false)
     val textSize by viewModel.getTextSize().collectAsStateWithLifecycle(TextSize.DEFAULT)
-    // Analytics only makes sense with local tracking on, so its tab follows that setting.
-    val isLocalTrackingEnabled by viewModel.getLocalTrackingEnabled().collectAsStateWithLifecycle(DataStoreManager.FALSE)
-    val showAnalyticsTab = isLocalTrackingEnabled == TRUE
+    // The tab also hosts the local history opt-in.
+    val showAnalyticsTab = true
     // Mix for you comes from the signed-in YouTube account, so its tab follows the session — the
     // same condition that used to hide the chip inside Library.
     val isYouTubeLoggedIn by viewModel.getYouTubeLoggedIn().collectAsStateWithLifecycle(DataStoreManager.FALSE)
@@ -269,8 +267,10 @@ fun App(
     val otherAppDialogOpen =
         shouldShowUpdateDialog || showNotificationPermissionDialog ||
             showDesktopNotificationPermissionDialog || sleepTimerState.isDone
-    val showYouTubeSessionExpiredDialog = youTubeSessionExpired && !otherAppDialogOpen
-    val appDialogOpen = otherAppDialogOpen || showYouTubeSessionExpiredDialog
+    LaunchedEffect(youTubeSessionExpired) {
+        if (youTubeSessionExpired) viewModel.dismissYouTubeSessionExpired()
+    }
+    val appDialogOpen = otherAppDialogOpen
     val tipCoordinator = koinInject<FeatureTipCoordinator>()
     LaunchedEffect(appDialogOpen) { tipCoordinator.setHold("app_dialog", appDialogOpen) }
 
@@ -563,23 +563,6 @@ fun App(
         isInFullscreen = navBackStackEntry?.destination?.hierarchy?.any {
             it.hasRoute(FullscreenDestination::class) || it.hasRoute(WrappedDestination::class)
         } == true
-    }
-    LaunchedEffect(showAnalyticsTab) {
-        // Turning tracking off removes the Analytics tab, so leaving the user standing on it would
-        // strand them on a screen no tab points at anymore.
-        if (!showAnalyticsTab &&
-            navBackStackEntry?.destination?.hierarchy?.any {
-                it.hasRoute(AnalyticsDestination::class)
-            } == true
-        ) {
-            navController.navigate(HomeDestination) {
-                popUpTo(navController.graph.startDestinationId) {
-                    saveState = true
-                }
-                launchSingleTop = true
-                restoreState = true
-            }
-        }
     }
     LaunchedEffect(showMixForYouTab) {
         // Same for signing out of YouTube: the Mix for you tab goes away, so nobody may be left
@@ -986,44 +969,6 @@ fun App(
                             isShowNowPlaylistScreen = false
                         }
                     }
-                }
-
-                if (showYouTubeSessionExpiredDialog) {
-                    AlertDialog(
-                        onDismissRequest = viewModel::dismissYouTubeSessionExpired,
-                        confirmButton = {
-                            TextButton(
-                                onClick = {
-                                    viewModel.dismissYouTubeSessionExpired()
-                                    // On a phone the player is a full-screen sheet and would hide the login page.
-                                    isShowNowPlaylistScreen = false
-                                    navController.navigate(LoginDestination) { launchSingleTop = true }
-                                },
-                            ) {
-                                Text(
-                                    stringResource(Res.string.youtube_session_expired_sign_in),
-                                    color = LocalContentColor.current,
-                                )
-                            }
-                        },
-                        dismissButton = {
-                            TextButton(onClick = viewModel::dismissYouTubeSessionExpired) {
-                                Text(
-                                    stringResource(Res.string.later),
-                                    color = LocalContentColor.current,
-                                )
-                            }
-                        },
-                        title = {
-                            Text(
-                                stringResource(Res.string.youtube_session_expired_title),
-                                style = typo().titleSmall,
-                            )
-                        },
-                        text = {
-                            Text(stringResource(Res.string.youtube_session_expired_message))
-                        },
-                    )
                 }
 
                 if (sleepTimerState.isDone) {

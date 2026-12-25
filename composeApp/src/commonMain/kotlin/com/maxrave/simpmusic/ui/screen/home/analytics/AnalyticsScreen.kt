@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -21,6 +22,7 @@ package com.maxrave.simpmusic.ui.screen.home.analytics
 
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import kotlinx.datetime.plus
+import kotlinx.datetime.minus
 import kotlinx.datetime.DatePeriod
 import com.maxrave.simpmusic.viewModel.inclusiveDays
 import androidx.compose.foundation.background
@@ -52,7 +54,9 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import com.maxrave.domain.manager.DataStoreManager
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -218,13 +222,46 @@ private val LANDSCAPE_ARTWORK = 280.dp
 fun AnalyticsScreen(
     innerPadding: PaddingValues,
     navController: NavController,
+    sharedViewModel: SharedViewModel = koinInject(),
+) {
+    val tracking by remember(sharedViewModel) { sharedViewModel.getLocalTrackingEnabled() }
+        .collectAsStateWithLifecycle(initialValue = null)
+    when (tracking) {
+        null -> return
+        DataStoreManager.TRUE -> LocalDashboard(innerPadding, navController, sharedViewModel = sharedViewModel)
+        else -> Column(
+            Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(innerPadding).padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        ) {
+            Text("Your listening insights", style = typo().titleLarge)
+            Text(
+                "Save playback history on this device to see top songs, artists and recaps. No account needed.",
+                textAlign = TextAlign.Center,
+            )
+            Button(onClick = { sharedViewModel.enableLocalHistory() }) { Text("Enable local history") }
+            Text(
+                "Pause recording or clear saved plays in Settings → Listening history.",
+                textAlign = TextAlign.Center,
+                style = typo().bodySmall,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LocalDashboard(
+    innerPadding: PaddingValues,
+    navController: NavController,
     analyticsViewModel: AnalyticsViewModel = koinViewModel(),
     wrappedViewModel: WrappedViewModel = koinViewModel(),
     sharedViewModel: SharedViewModel = koinInject(),
 ) {
     val screenSizeInfo = getScreenSizeInfo()
     val uiState by analyticsViewModel.analyticsUIState.collectAsStateWithLifecycle()
-    val accountName by analyticsViewModel.accountName.collectAsStateWithLifecycle()
+    // Personal receipts omit account identity.
+    val accountName: String? = null
     // Genres of the period on screen, and the lookup of its songs never asked. Run here and not by
     // the view model: Library's lists create the same view model, and leaving this screen (or
     // changing the period) must cancel the lookup.
@@ -243,6 +280,12 @@ fun AnalyticsScreen(
     // and the banner must be absent, not empty, when the year is too thin to fill a reel.
     val wrappedState by wrappedViewModel.uiState.collectAsStateWithLifecycle()
     val playingTrack by sharedViewModel.nowPlayingState.map { it?.track?.videoId }.collectAsState(null)
+
+    LaunchedEffect(playingTrack) {
+        // Playback events are written asynchronously when the player advances.
+        kotlinx.coroutines.delay(750)
+        analyticsViewModel.refreshLocalHistory()
+    }
 
     var currentItem by remember { mutableStateOf<SongEntity?>(null) }
     var itemBottomSheetShow by remember { mutableStateOf(false) }
@@ -390,10 +433,27 @@ fun AnalyticsScreen(
                 }
             }
 
+            item {
+                Column(Modifier.padding(horizontal = CONTENT_INSET)) {
+                    Text("Local listening history", style = typo().titleSmall)
+                    if (uiState.stats.data?.isEmpty == true) {
+                        Text("No plays in this period. Play a song through, then refresh or choose another period.")
+                    }
+                    androidx.compose.material3.TextButton(onClick = analyticsViewModel::refreshLocalHistory) {
+                        Text("Refresh insights")
+                    }
+                }
+            }
+
             // Declared outside `item` on purpose: an item that renders nothing is still an item,
             // and the list's 32dp SECTION_GAP would leave a hole where no banner is shown. The two
             // banners share ONE item so they sit 12dp apart as a pair, not a section gap apart.
             val wrappedReady = wrappedState as? WrappedUiState.Ready
+            if (uiState.stats.data?.isEmpty == false) {
+                item {
+                    PeriodRecap(uiState, Modifier.padding(horizontal = CONTENT_INSET))
+                }
+            }
             if (receiptReady || wrappedReady != null) {
                 item {
                     Column(
@@ -653,6 +713,17 @@ private fun DayRangePill(
             )
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            listOf(1 to "Last month", 12 to "Last year").forEach { (months, label) ->
+                DropdownMenuItem(
+                    text = { Text(label, style = typo().labelSmall) },
+                    onClick = {
+                        expanded = false
+                        val end = now().date
+                        val start = end.minus(DatePeriod(months = months)).plus(DatePeriod(days = 1))
+                        onPickCustom(start, end)
+                    },
+                )
+            }
             AnalyticsUiState.DayRange.entries.forEach { range ->
                 DropdownMenuItem(
                     text = {

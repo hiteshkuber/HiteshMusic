@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -48,7 +49,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -115,10 +115,8 @@ import simpmusic.composeapp.generated.resources.baseline_favorite_24
 import simpmusic.composeapp.generated.resources.cancel
 import simpmusic.composeapp.generated.resources.comments
 import simpmusic.composeapp.generated.resources.comments_load_error
-import simpmusic.composeapp.generated.resources.comments_log_in_hint
 import simpmusic.composeapp.generated.resources.comments_log_in_message
 import simpmusic.composeapp.generated.resources.comments_turned_off
-import simpmusic.composeapp.generated.resources.go_to_log_in_page
 import simpmusic.composeapp.generated.resources.log_in
 import simpmusic.composeapp.generated.resources.reply
 import simpmusic.composeapp.generated.resources.replying_to
@@ -145,7 +143,6 @@ fun CommentsBottomSheet(
     videoId: String,
     isLoggedIn: Boolean,
     onTimestamp: (String) -> Unit,
-    onLogIn: () -> Unit,
     onDismiss: () -> Unit,
     initialDraft: String = "",
     viewModel: CommentsViewModel = koinViewModel(),
@@ -158,27 +155,21 @@ fun CommentsBottomSheet(
         val uriHandler = LocalUriHandler.current
         val localDensity = LocalDensity.current
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-        var showLogIn by remember { mutableStateOf(false) }
         var inputHeight by remember { mutableIntStateOf(0) }
 
-        // The sheet follows the track: skipping while it is open loads the new one's comments. open()
-        // checks the sign-in state itself, so a page loaded signed out reloads after logging in from here.
+        // Load the next track’s comments when playback advances.
         LaunchedEffect(videoId) { viewModel.open(videoId) }
         // Nothing to write into until the comments are in: loading, failed, or turned off.
-        val loaded = uiState.status == CommentsStatus.LOADED
-
-        // Signed out, every write asks to log in first.
-        fun signedIn(write: () -> Unit) {
-            if (isLoggedIn) write() else showLogIn = true
-        }
+        val loaded = uiState.status == CommentsStatus.LOADED && isLoggedIn
 
         val rowActions =
             CommentRowActions(
+                canWrite = isLoggedIn,
                 onTimestamp = onTimestamp,
                 onUrl = { uriHandler.openUri(it) },
-                onLike = { id -> signedIn { viewModel.toggleLike(id) } },
-                onDislike = { id -> signedIn { viewModel.toggleDislike(id) } },
-                onReply = { id -> signedIn { viewModel.startReply(id) } },
+                onLike = { id -> if (isLoggedIn) { viewModel.toggleLike(id) } },
+                onDislike = { id -> if (isLoggedIn) { viewModel.toggleDislike(id) } },
+                onReply = { id -> if (isLoggedIn) { viewModel.startReply(id) } },
             )
 
         ModalBottomSheet(
@@ -251,7 +242,6 @@ fun CommentsBottomSheet(
                             key(uiState.videoId) {
                                 CommentInput(
                                     sheetState = sheetState,
-                                    isLoggedIn = isLoggedIn,
                                     userAvatar = uiState.header?.userAvatar,
                                     placeholder = uiState.replyingTo?.replyPlaceholder ?: uiState.header?.placeholder.orEmpty(),
                                     replyingTo = uiState.replyingTo?.author,
@@ -260,7 +250,6 @@ fun CommentsBottomSheet(
                                     onCancelReply = viewModel::cancelReply,
                                     onFocus = { scope.launch { sheetState.expand() } },
                                     onPost = { text, clear -> viewModel.post(text, clear) },
-                                    onLogIn = { showLogIn = true },
                                     initialDraft = if (uiState.videoId == draftVideoId) initialDraft else "",
                                     modifier =
                                         Modifier
@@ -272,31 +261,12 @@ fun CommentsBottomSheet(
                     }
                 }
             }
-            if (showLogIn) {
-                AlertDialog(
-                    title = { Text(stringResource(Res.string.log_in)) },
-                    text = { Text(stringResource(Res.string.comments_log_in_message)) },
-                    confirmButton = {
-                        TextButton(onClick = {
-                            showLogIn = false
-                            onLogIn()
-                        }) {
-                            Text(stringResource(Res.string.go_to_log_in_page), color = LocalContentColor.current)
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { showLogIn = false }) {
-                            Text(stringResource(Res.string.cancel), color = LocalContentColor.current)
-                        }
-                    },
-                    onDismissRequest = { showLogIn = false },
-                )
-            }
         }
     }
 }
 
 private class CommentRowActions(
+    val canWrite: Boolean,
     val onTimestamp: (String) -> Unit,
     val onUrl: (String) -> Unit,
     val onLike: (String) -> Unit,
@@ -490,7 +460,7 @@ private fun CommentRow(
                 onTimeClicked = actions.onTimestamp,
                 onURLClicked = actions.onUrl,
             )
-            Row(
+            if (actions.canWrite) Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.padding(top = 4.dp),
@@ -548,7 +518,6 @@ private fun FavoriteHeart(size: Dp) {
 @Composable
 private fun CommentInput(
     sheetState: SheetState,
-    isLoggedIn: Boolean,
     userAvatar: String?,
     placeholder: String,
     replyingTo: String?,
@@ -557,7 +526,6 @@ private fun CommentInput(
     onCancelReply: () -> Unit,
     onFocus: () -> Unit,
     onPost: (text: String, clear: () -> Unit) -> Unit,
-    onLogIn: () -> Unit,
     initialDraft: String,
     modifier: Modifier = Modifier,
 ) {
@@ -572,34 +540,17 @@ private fun CommentInput(
                 .imePadding(),
     ) {
         HorizontalDivider(thickness = 1.dp)
-        if (!isLoggedIn) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-            ) {
-                Text(
-                    text = stringResource(Res.string.comments_log_in_hint),
-                    style = typo().bodyMedium,
-                    color = colors.subtitle,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(onClick = onLogIn) {
-                    Text(stringResource(Res.string.log_in), color = colors.content)
-                }
-            }
-        } else {
-            SignedInInput(
-                userAvatar = userAvatar,
-                placeholder = placeholder,
-                replyingTo = replyingTo,
-                posting = posting,
-                colors = colors,
-                onCancelReply = onCancelReply,
-                onFocus = onFocus,
-                onPost = onPost,
-                initialDraft = initialDraft,
-            )
-        }
+        SignedInInput(
+            userAvatar = userAvatar,
+            placeholder = placeholder,
+            replyingTo = replyingTo,
+            posting = posting,
+            colors = colors,
+            onCancelReply = onCancelReply,
+            onFocus = onFocus,
+            onPost = onPost,
+            initialDraft = initialDraft,
+        )
     }
 }
 

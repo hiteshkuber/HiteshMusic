@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -21,8 +22,6 @@ package com.maxrave.simpmusic.ui.navigation.graph
 
 import com.maxrave.simpmusic.ui.navigation.destination.home.AndroidAutoDestination
 import com.maxrave.simpmusic.ui.screen.home.AndroidAutoScreen
-import com.maxrave.simpmusic.ui.navigation.destination.home.ScrobblingDestination
-import com.maxrave.simpmusic.ui.screen.home.ScrobblingScreen
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -64,12 +63,6 @@ fun NavGraphBuilder.homeScreenGraph(
     }
     screen<AndroidAutoDestination> {
         AndroidAutoScreen(
-            innerPadding = innerPadding,
-            navController = navController,
-        )
-    }
-    screen<ScrobblingDestination> {
-        ScrobblingScreen(
             innerPadding = innerPadding,
             navController = navController,
         )
