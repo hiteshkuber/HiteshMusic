@@ -1071,6 +1071,7 @@ fun SettingScreen(
                         // Android 12, so on an older device they render as a flat, wrong-looking version of
                         // themselves. The requirement is spelled out on the option itself rather than left
                         // for the user to discover after switching.
+                        com.maxrave.simpmusic.ui.theme.SpectrumSettings()
                         val requiresAndroid12 = " (" + stringResource(Res.string.requires_android_12) + ")"
                         val nowPlayingStyleLabels =
                             listOf(
