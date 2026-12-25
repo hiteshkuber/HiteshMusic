@@ -1,3 +1,4 @@
+// Modified for HiteshMusic by hiteshkuber.
 /*
  * SimpMusic - https://github.com/maxrave-dev/SimpMusic
  * Copyright (C) 2023-present maxrave-dev and contributors
@@ -254,11 +255,11 @@ import simpmusic.composeapp.generated.resources.app_icon_liquid_glass
 import simpmusic.composeapp.generated.resources.app_icon_minimalism_dark
 import simpmusic.composeapp.generated.resources.app_icon_minimalism_light
 import simpmusic.composeapp.generated.resources.app_icon_old_school
-import simpmusic.composeapp.generated.resources.app_icon_option_liquid_glass
-import simpmusic.composeapp.generated.resources.app_icon_option_minimalism_dark
-import simpmusic.composeapp.generated.resources.app_icon_option_minimalism_light
-import simpmusic.composeapp.generated.resources.app_icon_option_old_school
-import simpmusic.composeapp.generated.resources.app_icon_option_pixel
+import simpmusic.composeapp.generated.resources.hm_liquid_glass
+import simpmusic.composeapp.generated.resources.hm_minimalism_dark
+import simpmusic.composeapp.generated.resources.hm_minimalism_light
+import simpmusic.composeapp.generated.resources.hm_old_school
+import simpmusic.composeapp.generated.resources.hm_pixel
 import simpmusic.composeapp.generated.resources.app_icon_pixel
 import simpmusic.composeapp.generated.resources.app_icon_title
 import simpmusic.composeapp.generated.resources.audio_crossfeed
@@ -1108,11 +1109,11 @@ fun SettingScreen(
                         appIcon?.let { current ->
                             val appIconOptions =
                                 listOf(
-                                    Triple(AppIconStyle.LIQUID_GLASS, stringResource(Res.string.app_icon_liquid_glass), Res.drawable.app_icon_option_liquid_glass),
-                                    Triple(AppIconStyle.OLD_SCHOOL, stringResource(Res.string.app_icon_old_school), Res.drawable.app_icon_option_old_school),
-                                    Triple(AppIconStyle.MINIMALISM_LIGHT, stringResource(Res.string.app_icon_minimalism_light), Res.drawable.app_icon_option_minimalism_light),
-                                    Triple(AppIconStyle.MINIMALISM_DARK, stringResource(Res.string.app_icon_minimalism_dark), Res.drawable.app_icon_option_minimalism_dark),
-                                    Triple(AppIconStyle.PIXEL, stringResource(Res.string.app_icon_pixel), Res.drawable.app_icon_option_pixel),
+                                    Triple(AppIconStyle.LIQUID_GLASS, stringResource(Res.string.app_icon_liquid_glass), Res.drawable.hm_liquid_glass),
+                                    Triple(AppIconStyle.OLD_SCHOOL, stringResource(Res.string.app_icon_old_school), Res.drawable.hm_old_school),
+                                    Triple(AppIconStyle.MINIMALISM_LIGHT, stringResource(Res.string.app_icon_minimalism_light), Res.drawable.hm_minimalism_light),
+                                    Triple(AppIconStyle.MINIMALISM_DARK, stringResource(Res.string.app_icon_minimalism_dark), Res.drawable.hm_minimalism_dark),
+                                    Triple(AppIconStyle.PIXEL, stringResource(Res.string.app_icon_pixel), Res.drawable.hm_pixel),
                                 )
                             SettingItem(
                                 title = stringResource(Res.string.app_icon_title),
