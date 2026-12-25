@@ -974,6 +974,16 @@ fun SettingScreen(
                         title = "Local profile",
                         modifier = Modifier.onSizeChanged { devicesGroupHeightPx = it.height },
                     ) {
+                        val profile = rememberPersonalProfile()
+                        if (profile != null) {
+                            var editing by rememberSaveable { mutableStateOf(false) }
+                            SettingItem(
+                                title = "Edit profile",
+                                subtitle = profile.displayName,
+                                onClick = { editing = true },
+                            )
+                            if (editing) EditPersonalProfile(profile) { editing = false }
+                        }
                         SettingItem(
                             title = "My listening insights",
                             subtitle = "History is stored in this app on this device",

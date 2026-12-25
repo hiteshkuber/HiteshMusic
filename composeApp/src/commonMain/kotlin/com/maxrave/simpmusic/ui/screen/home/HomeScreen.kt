@@ -182,6 +182,7 @@ import com.maxrave.simpmusic.ui.component.homeCardAspectRatio
 import com.maxrave.simpmusic.ui.component.playRadio
 import com.maxrave.simpmusic.ui.component.rememberHolderPainter
 import com.maxrave.simpmusic.ui.icon.Help
+import com.maxrave.simpmusic.ui.icon.Edit
 import com.maxrave.simpmusic.ui.icon.Notifications
 import com.maxrave.simpmusic.ui.icon.Person
 import com.maxrave.simpmusic.ui.icon.SimpIcons
@@ -1162,9 +1163,7 @@ private fun chipFadeStops(
 private const val CHIP_FADE_STEPS = 24
 
 /**
- * The avatar at the start of Home's header. It opens a menu showing who is signed in and the
- * greeting the old app bar used to show. Signed out, the avatar is a person glyph and the menu
- * opens the local listening dashboard.
+ * Opens the local profile, listening insights and help.
  */
 @Composable
 private fun HomeAccountButton(
@@ -1174,9 +1173,11 @@ private fun HomeAccountButton(
 ) {
     var menuOpen by remember { mutableStateOf(false) }
     var showHelp by remember { mutableStateOf(false) }
-    // Sign-out blanks the stored account name, so a blank name is the signed-out state.
+    val profile = rememberPersonalProfile()
+    var editing by rememberSaveable { mutableStateOf(false) }
+    if (editing && profile != null) EditPersonalProfile(profile) { editing = false }
     val signedIn = !accountName.isNullOrBlank()
-    val displayName = if (signedIn) accountName.orEmpty() else "Local profile"
+    val displayName = profile?.displayName ?: if (signedIn) accountName.orEmpty() else "Local profile"
     val hour = remember { now().time.hour }
     val greeting =
         stringResource(
@@ -1189,6 +1190,7 @@ private fun HomeAccountButton(
         )
     Box {
         AccountAvatar(
+            profile = profile,
             signedIn = signedIn,
             thumbnailUrl = thumbnailUrl,
             // The Create pill's height, as Apple sizes an avatar like the glass buttons beside it.
@@ -1214,6 +1216,7 @@ private fun HomeAccountButton(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 AccountAvatar(
+                    profile = profile,
                     signedIn = signedIn,
                     thumbnailUrl = thumbnailUrl,
                     size = 40.dp,
@@ -1223,6 +1226,16 @@ private fun HomeAccountButton(
                     Text(text = displayName, style = typo().titleSmall, maxLines = 1)
                     Text(text = greeting, style = typo().bodySmall)
                 }
+            }
+            if (profile != null) {
+                DropdownMenuItem(
+                    text = { Text("Edit profile", style = typo().bodyMedium) },
+                    leadingIcon = { Icon(SimpIcons.Edit, contentDescription = null) },
+                    onClick = {
+                        menuOpen = false
+                        editing = true
+                    },
+                )
             }
             DropdownMenuItem(
                 text = { Text(stringResource(Res.string.notification), style = typo().bodyMedium) },
@@ -1255,12 +1268,17 @@ private fun HomeAccountButton(
 
 @Composable
 private fun AccountAvatar(
+    profile: PersonalProfile?,
     signedIn: Boolean,
     thumbnailUrl: String?,
     size: Dp,
     contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
+    if (profile != null) {
+        ProfileBadge(profile, size, contentDescription, modifier)
+        return
+    }
     val avatarModifier =
         Modifier
             .size(size)
