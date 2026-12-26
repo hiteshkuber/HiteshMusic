@@ -19,6 +19,9 @@
 
 package com.maxrave.simpmusic.expect.ui
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -303,16 +306,18 @@ actual fun LibrarySyncDialog(onDismiss: () -> Unit) {
     (step as? Step.Confirm)?.let { confirm ->
         if (!state.isPaired) {
             AlertDialog(
+                modifier = glassDialogFrame(),
+                containerColor = glassPanelColor(),
                 onDismissRequest = { viewModel.cancelConfirm(hasPermissions()) },
                 title = { Text(text = stringResource(Res.string.library_sync_pair_title), style = typo().titleSmall) },
                 text = { Text(text = stringResource(Res.string.library_sync_pair_message, confirm.desktop.name, confirm.desktop.os)) },
                 confirmButton = {
-                    TextButton(onClick = viewModel::pair) {
+                    TextButton(modifier = glassDialogAction(), onClick = viewModel::pair) {
                         Text(text = stringResource(Res.string.library_sync_pair), color = LocalContentColor.current)
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { viewModel.cancelConfirm(hasPermissions()) }) {
+                    TextButton(modifier = glassDialogAction(), onClick = { viewModel.cancelConfirm(hasPermissions()) }) {
                         Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current)
                     }
                 },
@@ -323,17 +328,19 @@ actual fun LibrarySyncDialog(onDismiss: () -> Unit) {
     if (confirmUnpair) {
         val name = state.peers.firstOrNull()?.name.orEmpty()
         AlertDialog(
+            modifier = glassDialogFrame(),
+            containerColor = glassPanelColor(),
             onDismissRequest = { confirmUnpair = false },
             title = { Text(text = stringResource(Res.string.library_sync_unpair_title, name), style = typo().titleSmall) },
             text = { Text(text = stringResource(Res.string.library_sync_unpair_message, name)) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(modifier = glassDialogAction(), onClick = {
                     confirmUnpair = false
                     viewModel.unpair(hasPermissions())
                 }) { Text(text = stringResource(Res.string.library_sync_unpair), color = LocalContentColor.current) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmUnpair = false }) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
+                TextButton(modifier = glassDialogAction(), onClick = { confirmUnpair = false }) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
             },
         )
     }

@@ -19,6 +19,9 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -412,6 +415,8 @@ private fun TealLoginDialog(
     var handle by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.log_in_to_teal), style = typo().titleSmall) },
         text = {
@@ -439,10 +444,10 @@ private fun TealLoginDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onLogin(handle, password) }, enabled = handle.isNotBlank() && password.isNotBlank()) {
+            TextButton(modifier = glassDialogAction(), onClick = { onLogin(handle, password) }, enabled = handle.isNotBlank() && password.isNotBlank()) {
                 Text(stringResource(Res.string.save))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        dismissButton = { TextButton(modifier = glassDialogAction(), onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }

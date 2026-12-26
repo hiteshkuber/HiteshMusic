@@ -119,7 +119,7 @@ fun ImageCropperDialog(
         // with no surface of its own, so a background only paints the area the content happens to
         // occupy — everything else stays see-through onto whatever sits behind the dialog.
         Surface(
-            modifier = Modifier.fillMaxWidth().widthIn(max = MAX_DIALOG_WIDTH),
+            modifier = Modifier.fillMaxWidth().widthIn(max = MAX_DIALOG_WIDTH).glassPanel(RoundedCornerShape(16.dp)),
             shape = RoundedCornerShape(16.dp),
             color = MaterialTheme.colorScheme.surface,
             tonalElevation = 6.dp,

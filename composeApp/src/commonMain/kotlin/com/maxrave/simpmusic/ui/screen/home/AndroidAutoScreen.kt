@@ -19,6 +19,9 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -283,6 +286,8 @@ private fun <T> PickerDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = { Text(title, style = typo().titleSmall) },
         text = {
@@ -302,7 +307,7 @@ private fun <T> PickerDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
+        confirmButton = { TextButton(modifier = glassDialogAction(), onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
 }
 

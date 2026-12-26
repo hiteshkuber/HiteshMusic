@@ -438,7 +438,7 @@ fun InfoPlayerBottomSheet(
                     modifier = Modifier.wrapContentSize(),
                 ) {
                     Surface(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().glassPanel(MaterialTheme.shapes.large),
                         shape = MaterialTheme.shapes.large,
                         color = rememberSurfaceDarkColors().container,
                         tonalElevation = AlertDialogDefaults.TonalElevation,
@@ -555,7 +555,8 @@ fun InfoPlayerBottomSheet(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .glassPanel(RectangleShape),
                 shape = RectangleShape,
                 colors = CardDefaults.cardColors().copy(containerColor = rememberSurfaceDarkColors().container),
             ) {
@@ -1187,7 +1188,8 @@ fun QueueBottomSheet(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight(),
+                        .fillMaxHeight()
+                        .glassPanel(RectangleShape),
                 shape = RectangleShape,
                 colors = CardDefaults.cardColors().copy(containerColor = rememberSurfaceDarkColors().container),
             ) {
@@ -1604,10 +1606,11 @@ fun NowPlayingBottomSheet(
     if (sleepTimerWarning) {
         SheetTheme {
             AlertDialog(
-                containerColor = rememberSurfaceDarkColors().container,
+                modifier = glassDialogFrame(),
+                containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
                 onDismissRequest = { sleepTimerWarning = false },
                 confirmButton = {
-                    TextButton(onClick = {
+                    TextButton(modifier = glassDialogAction(), onClick = {
                         sleepTimerWarning = false
                         viewModel.onUIEvent(
                             NowPlayingBottomSheetUIEvent.SetSleepTimer(choice = null),
@@ -1617,7 +1620,7 @@ fun NowPlayingBottomSheet(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { sleepTimerWarning = false }) {
+                    TextButton(modifier = glassDialogAction(), onClick = { sleepTimerWarning = false }) {
                         Text(text = stringResource(Res.string.cancel), style = typo().labelSmall)
                     }
                 },
@@ -1634,10 +1637,11 @@ fun NowPlayingBottomSheet(
     pendingDeleteLyrics?.let { delete ->
         SheetTheme {
             AlertDialog(
-                containerColor = rememberSurfaceDarkColors().container,
+                modifier = glassDialogFrame(),
+                containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
                 onDismissRequest = { pendingDeleteLyrics = null },
                 confirmButton = {
-                    TextButton(onClick = {
+                    TextButton(modifier = glassDialogAction(), onClick = {
                         pendingDeleteLyrics = null
                         delete()
                         hideModalBottomSheet()
@@ -1646,7 +1650,7 @@ fun NowPlayingBottomSheet(
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingDeleteLyrics = null }) {
+                    TextButton(modifier = glassDialogAction(), onClick = { pendingDeleteLyrics = null }) {
                         Text(text = stringResource(Res.string.cancel), style = typo().labelSmall)
                     }
                 },
@@ -2083,7 +2087,7 @@ fun SheetSurface(
     val backdrop = LocalAppBackdrop.current
     if (!LocalLiquidGlassEnabled.current || backdrop == null) {
         Card(
-            modifier = modifier,
+            modifier = modifier.glassPanel(flatShape),
             shape = flatShape,
             colors = CardDefaults.cardColors().copy(containerColor = color),
             content = tipped,

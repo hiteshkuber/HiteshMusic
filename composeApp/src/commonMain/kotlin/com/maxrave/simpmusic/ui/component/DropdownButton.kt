@@ -77,9 +77,15 @@ fun DropdownButton(
                         focusedContainerColor = Transparent,
                     ),
             )
-            ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            ExposedDropdownMenu(
+                expanded = expanded, onDismissRequest = { expanded = false },
+                modifier = glassMenuFrame(),
+                shape = glassMenuShape(),
+                containerColor = glassMenuColor(),
+            ) {
                 items.forEachIndexed { index, s ->
                     DropdownMenuItem(
+                        modifier = glassMenuOption(),
                         text = { Text(s, style = typo().bodyMedium) },
                         onClick = {
                             selected = s

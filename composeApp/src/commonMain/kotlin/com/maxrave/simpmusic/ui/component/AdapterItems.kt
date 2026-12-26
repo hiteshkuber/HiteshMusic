@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component
 
+import com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -280,7 +281,8 @@ fun HomeSectionHeader(
         }
         Column(
             Modifier
-                .weight(1f),
+                .weight(1f)
+                .glassCaption(),
         ) {
             AnimatedVisibility(visible = (data.subtitle != null && data.subtitle != "")) {
                 Text(
@@ -798,7 +800,8 @@ fun HomeItemContentPlaylist(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp),
+                        .padding(top = 8.dp)
+                        .glassCaption(),
             )
             Text(
                 text =
@@ -907,6 +910,7 @@ fun QuickPicksItem(
             Modifier
                 .wrapContentHeight()
                 .width(widthDp - 30.dp)
+                .then(if (LocalLiquidGlassEnabled.current) Modifier.padding(horizontal = 5.dp, vertical = 4.dp) else Modifier)
                 .focusable(true)
                 .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
                 .combinedClickable(
@@ -946,9 +950,6 @@ fun QuickPicksItem(
                     ).align(Alignment.CenterVertically),
                 verticalArrangement = Arrangement.SpaceEvenly,
             ) {
-                // One line + marquee, NOT maxLines = 2: the parent LazyHorizontalGrid uses
-                // GridCells.Fixed(4) over a fixed 256.dp (224.dp on Android), so every cell is exactly 64.dp (56.dp) and a
-                // second title line pushes the artist row out of the cell, where the grid clips it.
                 Text(
                     text = data.title,
                     style = typo().titleSmall,
@@ -959,9 +960,9 @@ fun QuickPicksItem(
                         Modifier
                             .fillMaxWidth()
                             .wrapContentHeight(align = Alignment.CenterVertically)
-                            .padding(
-                                bottom = 3.dp,
-                            ).titleMarquee(
+                            .padding(bottom = 3.dp)
+                            .glassCaption()
+                            .titleMarquee(
                                 iterations = Int.MAX_VALUE,
                                 initialDelayMillis = 2000,
                                 repeatDelayMillis = 2000,
@@ -1081,7 +1082,8 @@ fun HomeItemSong(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp),
+                        .padding(top = 8.dp)
+                        .glassCaption(),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AnimatedVisibility(visible = data.isExplicit == true) {
@@ -1184,7 +1186,8 @@ fun HomeItemVideo(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp),
+                        .padding(top = 8.dp)
+                        .glassCaption(),
             )
             Row(
                 modifier = textWidth.padding(vertical = 2.dp),
@@ -1298,7 +1301,8 @@ fun HomeItemArtist(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp),
+                        .padding(top = 8.dp)
+                        .glassCaption(),
             )
             Text(
                 text = data.description?.takeIf { it.isNotBlank() }.orEmpty(),
@@ -1428,7 +1432,8 @@ fun ItemVideoChart(
                             Modifier
                                 .width(210.dp)
                                 .wrapContentHeight(align = Alignment.CenterVertically)
-                                .padding(top = 10.dp),
+                                .padding(top = 10.dp)
+                                .glassCaption(),
                     )
                     Text(
                         text =
@@ -1528,7 +1533,8 @@ fun ItemArtistChart(
                     overflow = TextOverflow.Ellipsis,
                     modifier =
                         Modifier
-                            .wrapContentHeight(align = Alignment.CenterVertically),
+                            .wrapContentHeight(align = Alignment.CenterVertically)
+                            .glassCaption(),
                 )
                 Text(
                     text =
@@ -1640,9 +1646,8 @@ fun ItemTrackChart(
                         Modifier
                             .fillMaxWidth()
                             .wrapContentHeight(align = Alignment.CenterVertically)
-                            .padding(
-                                bottom = 3.dp,
-                            ),
+                            .padding(bottom = 3.dp)
+                            .glassCaption(),
                 )
 
                 Text(

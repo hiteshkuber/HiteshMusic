@@ -20,6 +20,10 @@
 
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
+import com.maxrave.simpmusic.ui.component.glassMenuShape
+import com.maxrave.simpmusic.ui.component.glassMenuFrame
+import com.maxrave.simpmusic.ui.component.glassMenuColor
+import com.maxrave.simpmusic.ui.component.glassMenuOption
 import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.component.glassDepth
 import com.maxrave.simpmusic.ui.tips.FeatureTip
@@ -714,9 +718,15 @@ private fun DayRangePill(
                 modifier = Modifier.size(18.dp),
             )
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(
+            expanded = expanded, onDismissRequest = { expanded = false },
+            modifier = glassMenuFrame(),
+            shape = glassMenuShape(),
+            containerColor = glassMenuColor(),
+        ) {
             listOf(1 to "Last month", 12 to "Last year").forEach { (months, label) ->
                 DropdownMenuItem(
+                    modifier = glassMenuOption(),
                     text = { Text(label, style = typo().labelSmall) },
                     onClick = {
                         expanded = false
@@ -728,6 +738,7 @@ private fun DayRangePill(
             }
             AnalyticsUiState.DayRange.entries.forEach { range ->
                 DropdownMenuItem(
+                    modifier = glassMenuOption(),
                     text = {
                         Text(
                             stringResource(
@@ -748,6 +759,7 @@ private fun DayRangePill(
                 )
             }
             DropdownMenuItem(
+                modifier = glassMenuOption(),
                 text = { Text(stringResource(Res.string.custom_range), style = typo().labelSmall) },
                 onClick = {
                     expanded = false

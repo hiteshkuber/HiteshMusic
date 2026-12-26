@@ -263,6 +263,7 @@ internal fun CreateRow(
         modifier =
             Modifier
                 .fillMaxWidth()
+                .then(glassMenuOption())
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -272,7 +273,7 @@ internal fun CreateRow(
             modifier =
                 Modifier
                     .size(44.dp)
-                    .clip(CircleShape)
+                    .glassDepth(CircleShape, clipWhenDisabled = true)
                     .background(MaterialTheme.colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center,
         ) {

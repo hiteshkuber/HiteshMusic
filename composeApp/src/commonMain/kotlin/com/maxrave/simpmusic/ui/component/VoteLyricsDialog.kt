@@ -61,13 +61,14 @@ fun VoteLyricsDialog(
     onDismiss: () -> Unit,
 ) {
     AlertDialog(
-        containerColor = rememberSurfaceDarkColors().container,
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
         titleContentColor = rememberSurfaceDarkColors().content,
         textContentColor = rememberSurfaceDarkColors().content,
         onDismissRequest = onDismiss,
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                 Text(
                     stringResource(Res.string.cancel),
                     style = typo().bodySmall,

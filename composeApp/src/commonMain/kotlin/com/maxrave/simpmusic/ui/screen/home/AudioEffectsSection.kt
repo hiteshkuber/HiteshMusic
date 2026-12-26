@@ -19,6 +19,9 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -553,6 +556,8 @@ fun MonoBalanceSection(viewModel: SettingsViewModel = koinViewModel()) {
 @Composable
 private fun ReverbHelpDialog(onDismiss: () -> Unit) {
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -590,7 +595,7 @@ private fun ReverbHelpDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                 Text(text = stringResource(Res.string.ok))
             }
         },

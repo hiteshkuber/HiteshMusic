@@ -20,6 +20,7 @@
 
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
+import com.maxrave.simpmusic.ui.component.glassPanel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -83,7 +84,7 @@ internal fun PeriodRecap(state: AnalyticsUiState, modifier: Modifier) {
     val scope = rememberCoroutineScope()
     val colors = MaterialTheme.colorScheme
     Dialog(onDismissRequest = { open = false }) {
-        Surface(shape = MaterialTheme.shapes.extraLarge) {
+        Surface(modifier = Modifier.glassPanel(MaterialTheme.shapes.extraLarge), shape = MaterialTheme.shapes.extraLarge) {
             Column(Modifier.fillMaxWidth().heightIn(max = 590.dp)) {
                 Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${pager.currentPage+1} / ${pages.size}", Modifier.weight(1f))

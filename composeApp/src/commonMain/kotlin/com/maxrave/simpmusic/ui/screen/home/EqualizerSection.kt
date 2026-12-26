@@ -19,6 +19,13 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassMenuShape
+import com.maxrave.simpmusic.ui.component.glassMenuFrame
+import com.maxrave.simpmusic.ui.component.glassMenuColor
+import com.maxrave.simpmusic.ui.component.glassMenuOption
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -258,7 +265,12 @@ fun EqualizerSection(viewModel: SettingsViewModel = koinViewModel()) {
                             modifier = Modifier.size(20.dp),
                         )
                     }
-                    DropdownMenu(expanded = presetMenuOpen, onDismissRequest = { presetMenuOpen = false }) {
+                    DropdownMenu(
+                        expanded = presetMenuOpen, onDismissRequest = { presetMenuOpen = false },
+                        modifier = glassMenuFrame(),
+                        shape = glassMenuShape(),
+                        containerColor = glassMenuColor(),
+                    ) {
                         val pick = { preset: EqualizerPreset ->
                             if (editable) viewModel.applyEqualizerPreset(target, preset.bandsDb, preset.preampDb)
                             presetMenuOpen = false
@@ -464,12 +476,15 @@ fun EqualizerSection(viewModel: SettingsViewModel = koinViewModel()) {
     }
     deleting?.let { preset ->
         AlertDialog(
+            modifier = glassDialogFrame(),
+            containerColor = glassPanelColor(),
             onDismissRequest = { deleting = null },
             text = {
                 Text(text = stringResource(Res.string.equalizer_delete_preset, preset.name), style = typo().bodyMedium)
             },
             confirmButton = {
                 TextButton(
+                    modifier = glassDialogAction(),
                     onClick = {
                         viewModel.deleteEqualizerPreset(preset.name)
                         deleting = null
@@ -479,7 +494,7 @@ fun EqualizerSection(viewModel: SettingsViewModel = koinViewModel()) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { deleting = null }) {
+                TextButton(modifier = glassDialogAction(), onClick = { deleting = null }) {
                     Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current)
                 }
             },
@@ -496,6 +511,7 @@ private fun PresetMenuItem(
     onDelete: (() -> Unit)? = null,
 ) {
     DropdownMenuItem(
+        modifier = glassMenuOption(),
         text = { Text(text = preset.name, style = typo().bodyMedium) },
         onClick = onClick,
         leadingIcon = {
@@ -536,6 +552,8 @@ private fun SavePresetDialog(
 ) {
     var name by remember { mutableStateOf("") }
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = { Text(text = stringResource(Res.string.equalizer_save_preset), style = typo().titleSmall) },
         text = {
@@ -549,12 +567,12 @@ private fun SavePresetDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { onSave(name.trim()) }, enabled = name.isNotBlank()) {
+            TextButton(modifier = glassDialogAction(), onClick = { onSave(name.trim()) }, enabled = name.isNotBlank()) {
                 Text(text = stringResource(Res.string.save), color = LocalContentColor.current)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                 Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current)
             }
         },

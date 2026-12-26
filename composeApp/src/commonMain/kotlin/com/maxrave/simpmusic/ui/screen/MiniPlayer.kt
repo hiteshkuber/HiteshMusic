@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen
 
+import com.maxrave.simpmusic.ui.component.glassPanel
 import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import androidx.compose.animation.AnimatedContent
@@ -1110,6 +1111,7 @@ fun MiniPlayer(
                                             .hoverable(popupInteraction)
                                             .width(44.dp)
                                             .height(VOLUME_POPUP_HEIGHT)
+                                            .glassPanel(RoundedCornerShape(14.dp))
                                             .clip(RoundedCornerShape(14.dp))
                                             // Theme surface, not `background` — that one animates to the
                                             // artwork's palette colour, which turned the popup olive green

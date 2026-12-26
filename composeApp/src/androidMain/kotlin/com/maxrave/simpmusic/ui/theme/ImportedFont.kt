@@ -20,6 +20,9 @@
 
 package com.maxrave.simpmusic.ui.theme
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import androidx.compose.runtime.*
 import androidx.compose.ui.text.font.FontFamily
 import android.content.Context
@@ -145,11 +148,13 @@ internal actual fun FontPicker(onApply: () -> Unit) {
     }
     pending?.let { preview ->
         AlertDialog(
+            modifier = glassDialogFrame(),
+            containerColor = glassPanelColor(),
             onDismissRequest = { pending = null },
             title = { Text(preview.name) },
             text = { Text("Your music, your way.\nAa Bb Cc  •  0123456789\nNow playing", fontFamily = preview.family) },
             confirmButton = {
-                TextButton(onClick = {
+                TextButton(modifier = glassDialogAction(), onClick = {
                     val target = if (preview.temporary) {
                         directory.mkdirs()
                         File(directory, "${java.util.UUID.randomUUID()}.font")
@@ -166,7 +171,7 @@ internal actual fun FontPicker(onApply: () -> Unit) {
             },
             dismissButton = {
                 if (!preview.temporary) {
-                    TextButton(onClick = {
+                    TextButton(modifier = glassDialogAction(), onClick = {
                         if (preview.file.delete()) {
                             val editor = prefs.edit().remove(preview.file.name)
                             if (active == preview.file) editor.remove("active")
@@ -176,7 +181,7 @@ internal actual fun FontPicker(onApply: () -> Unit) {
                         pending = null
                     }) { Text("Remove") }
                 }
-                TextButton(onClick = { pending = null }) { Text("Cancel") }
+                TextButton(modifier = glassDialogAction(), onClick = { pending = null }) { Text("Cancel") }
             },
         )
     }

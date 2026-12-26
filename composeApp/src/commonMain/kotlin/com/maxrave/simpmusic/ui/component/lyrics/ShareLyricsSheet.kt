@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component.lyrics
 
+import com.maxrave.simpmusic.ui.component.glassSharePanel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -190,6 +191,7 @@ fun ShareLyricsSheet(
                 Modifier
                     .fillMaxWidth()
                     .then(if (showPreview) Modifier else Modifier.fillMaxHeight(0.94f))
+                    .glassSharePanel()
                     .background(surfaceBrush),
         ) {
             Column(

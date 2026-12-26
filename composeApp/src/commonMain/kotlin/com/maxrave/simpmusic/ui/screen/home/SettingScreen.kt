@@ -20,6 +20,10 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDialogAction
+import com.maxrave.simpmusic.ui.component.glassPanelColor
+import com.maxrave.simpmusic.ui.component.glassDialogFrame
+import com.maxrave.simpmusic.ui.component.glassPanel
 import com.maxrave.simpmusic.ui.theme.HITESH_DARK
 import com.maxrave.simpmusic.ui.theme.HITESH_LIGHT
 import com.maxrave.simpmusic.ui.theme.isHiteshTheme
@@ -3199,6 +3203,8 @@ fun SettingScreen(
         var pendingHex by rememberSaveable { mutableStateOf(customThemeColorHex.takeLast(6)) }
         val parsedColor = parseThemeColorHex(pendingHex)
         AlertDialog(
+            modifier = glassDialogFrame(),
+            containerColor = glassPanelColor(),
             onDismissRequest = { showColorPickerDialog = false },
             title = { Text(text = stringResource(Res.string.custom_color), style = typo().titleSmall) },
             text = {
@@ -3261,6 +3267,7 @@ fun SettingScreen(
             },
             confirmButton = {
                 TextButton(
+                    modifier = glassDialogAction(),
                     enabled = parsedColor != null,
                     onClick = {
                         parsedColor?.let {
@@ -3273,7 +3280,7 @@ fun SettingScreen(
                 ) { Text(text = stringResource(Res.string.change)) }
             },
             dismissButton = {
-                TextButton(onClick = { showColorPickerDialog = false }) {
+                TextButton(modifier = glassDialogAction(), onClick = { showColorPickerDialog = false }) {
                     Text(text = stringResource(Res.string.cancel))
                 }
             },
@@ -3285,7 +3292,7 @@ fun SettingScreen(
             modifier = Modifier.wrapContentSize(),
         ) {
             Surface(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().glassPanel(MaterialTheme.shapes.large),
                 shape = MaterialTheme.shapes.large,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = AlertDialogDefaults.TonalElevation,
@@ -3485,7 +3492,8 @@ fun SettingScreen(
         ModalBottomSheet(
             modifier =
                 Modifier
-                    .fillMaxHeight(),
+                    .fillMaxHeight()
+                    .glassPanel(RectangleShape),
             onDismissRequest = {
                 showThirdPartyLibraries = false
             },
@@ -3584,6 +3592,8 @@ internal fun SettingBasicAlertHost(viewModel: SettingsViewModel) {
     val basicAlertData by viewModel.basicAlertData.collectAsStateWithLifecycle()
     val alertBasicState = basicAlertData ?: return
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = { viewModel.setBasicAlertData(null) },
         title = {
             Text(
@@ -3598,6 +3608,7 @@ internal fun SettingBasicAlertHost(viewModel: SettingsViewModel) {
         },
         confirmButton = {
             TextButton(
+                modifier = glassDialogAction(),
                 onClick = {
                     alertBasicState.confirm.second.invoke()
                     viewModel.setBasicAlertData(null)
@@ -3608,6 +3619,7 @@ internal fun SettingBasicAlertHost(viewModel: SettingsViewModel) {
         },
         dismissButton = {
             TextButton(
+                modifier = glassDialogAction(),
                 onClick = {
                     viewModel.setBasicAlertData(null)
                 },
@@ -3626,6 +3638,8 @@ internal fun SettingAlertHost(viewModel: SettingsViewModel) {
         val alertState = alertData ?: return
         // AlertDialog
         AlertDialog(
+            modifier = glassDialogFrame(),
+            containerColor = glassPanelColor(),
             onDismissRequest = { viewModel.setAlertData(null) },
             title = {
                 Text(
@@ -3787,6 +3801,7 @@ internal fun SettingAlertHost(viewModel: SettingsViewModel) {
             },
             confirmButton = {
                 TextButton(
+                    modifier = glassDialogAction(),
                     onClick = {
                         alertState.confirm.second.invoke(alertState)
                         viewModel.setAlertData(null)
@@ -3806,6 +3821,7 @@ internal fun SettingAlertHost(viewModel: SettingsViewModel) {
             },
             dismissButton = {
                 TextButton(
+                    modifier = glassDialogAction(),
                     onClick = {
                         viewModel.setAlertData(null)
                     },
@@ -3870,6 +3886,8 @@ private fun ImportProgressDialog(
 ) {
     val finished = progress is ImportProgress.Success || progress is ImportProgress.Error
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = { if (finished) onDismiss() },
         properties =
             DialogProperties(
@@ -3962,13 +3980,13 @@ private fun ImportProgressDialog(
         },
         confirmButton = {
             if (finished) {
-                TextButton(onClick = onDismiss) {
+                TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                     Text(text = stringResource(Res.string.ok))
                 }
             } else if (progress is ImportProgress.Matching) {
                 // Searching a long playlist can take minutes and writes nothing until it ends, so it
                 // is safe to stop; the write that follows is not offered a Cancel.
-                TextButton(onClick = onDismiss) {
+                TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                     Text(text = stringResource(Res.string.cancel))
                 }
             }
@@ -3996,6 +4014,8 @@ private fun AiModelPickerDialog(
     val manual = typing || state is AiModelsState.Unavailable
     val value = if (manual) typed else selected
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = {
             Text(
@@ -4061,6 +4081,7 @@ private fun AiModelPickerDialog(
         },
         confirmButton = {
             TextButton(
+                modifier = glassDialogAction(),
                 onClick = { onSet(value) },
                 enabled = state !is AiModelsState.Loading && value.isNotEmpty() && ' ' !in value,
             ) {
@@ -4068,7 +4089,7 @@ private fun AiModelPickerDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = { if (typing) typing = false else onDismiss() }) {
+            TextButton(modifier = glassDialogAction(), onClick = { if (typing) typing = false else onDismiss() }) {
                 Text(text = stringResource(if (typing) Res.string.back_to_list else Res.string.cancel))
             }
         },
@@ -4117,6 +4138,8 @@ private fun SecureDnsDialog(
     }
     val customSelected = selected == DohProvider.CUSTOM.id
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         onDismissRequest = onDismiss,
         title = {
             Text(text = stringResource(Res.string.secure_dns), style = typo().titleSmall)
@@ -4124,7 +4147,7 @@ private fun SecureDnsDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(text = stringResource(Res.string.secure_dns_description), style = typo().bodySmall)
-                TextButton(onClick = { round++ }) {
+                TextButton(modifier = glassDialogAction(), onClick = { round++ }) {
                     Text(text = stringResource(Res.string.secure_dns_test_again), color = LocalContentColor.current)
                 }
                 SecureDnsRow(
@@ -4179,6 +4202,7 @@ private fun SecureDnsDialog(
         },
         confirmButton = {
             TextButton(
+                modifier = glassDialogAction(),
                 onClick = { onSet(selected, customUrl) },
                 enabled = !customSelected || customResult is DohProbeResult.Works,
             ) {
@@ -4186,7 +4210,7 @@ private fun SecureDnsDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(modifier = glassDialogAction(), onClick = onDismiss) {
                 Text(text = stringResource(Res.string.cancel))
             }
         },

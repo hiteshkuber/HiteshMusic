@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.tips
 
+import com.maxrave.simpmusic.ui.component.glassPanel
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -147,6 +148,7 @@ internal fun FeatureTipPopup(
                     modifier =
                         Modifier
                             .dropShadow(BubbleShape, BubbleShadow)
+                            .glassPanel(BubbleShape)
                             .background(Color.White, BubbleShape)
                             .verticalScroll(rememberScrollState())
                             .padding(horizontal = 14.dp, vertical = 12.dp),

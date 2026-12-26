@@ -20,7 +20,12 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.ui.component.glassDepth
+import com.maxrave.simpmusic.expect.ui.PlatformBackdrop
+import com.maxrave.simpmusic.ui.component.liquidGlass
+import com.maxrave.simpmusic.ui.component.glassPortrait
+import com.maxrave.simpmusic.ui.component.glassMenuColor
+import com.maxrave.simpmusic.ui.component.glassMenuOption
+import com.maxrave.simpmusic.ui.component.glassPanel
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.ktorext.getEngine
@@ -1047,6 +1052,7 @@ fun HomeScreen(
                     Box(Modifier.padding(start = 16.dp, end = 8.dp)) {
                         FeatureTip("home_avatar") {
                             HomeAccountButton(
+                                backdrop = chipBackdrop,
                                 accountName = accountInfo?.first,
                                 thumbnailUrl = accountInfo?.second,
                                 navController = navController,
@@ -1167,6 +1173,7 @@ private const val CHIP_FADE_STEPS = 24
  */
 @Composable
 private fun HomeAccountButton(
+    backdrop: PlatformBackdrop,
     accountName: String?,
     thumbnailUrl: String?,
     navController: NavController,
@@ -1189,15 +1196,21 @@ private fun HomeAccountButton(
             },
         )
     Box {
-        AccountAvatar(
-            profile = profile,
-            signedIn = signedIn,
-            thumbnailUrl = thumbnailUrl,
-            // The Create pill's height, as Apple sizes an avatar like the glass buttons beside it.
-            size = 44.dp,
-            contentDescription = displayName,
-            modifier = Modifier.clickable { menuOpen = true },
-        )
+        val glass = LocalLiquidGlassEnabled.current
+        Box(
+            Modifier
+                .then(if (glass) Modifier.liquidGlass(backdrop, CircleShape) else Modifier)
+                .clickable { menuOpen = true }
+                .padding(if (glass) 4.dp else 0.dp),
+        ) {
+            AccountAvatar(
+                profile = profile,
+                signedIn = signedIn,
+                thumbnailUrl = thumbnailUrl,
+                size = 44.dp,
+                contentDescription = displayName,
+            )
+        }
         DropdownMenu(
             expanded = menuOpen,
             onDismissRequest = { menuOpen = false },
@@ -1207,11 +1220,13 @@ private fun HomeAccountButton(
             modifier =
                 Modifier
                     .widthIn(max = 280.dp)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    .glassPanel(RoundedCornerShape(16.dp)),
             shape = RoundedCornerShape(16.dp),
+            containerColor = glassMenuColor(),
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                modifier = Modifier.then(glassMenuOption()).padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -1229,6 +1244,7 @@ private fun HomeAccountButton(
             }
             if (profile != null) {
                 DropdownMenuItem(
+                    modifier = glassMenuOption(),
                     text = { Text("Edit profile", style = typo().bodyMedium) },
                     leadingIcon = { Icon(SimpIcons.Edit, contentDescription = null) },
                     onClick = {
@@ -1238,6 +1254,7 @@ private fun HomeAccountButton(
                 )
             }
             DropdownMenuItem(
+                modifier = glassMenuOption(),
                 text = { Text(stringResource(Res.string.notification), style = typo().bodyMedium) },
                 leadingIcon = { Icon(SimpIcons.Notifications, contentDescription = null) },
                 onClick = {
@@ -1247,6 +1264,7 @@ private fun HomeAccountButton(
             )
             // Where YouTube Music keeps it too: profile picture > Help & feedback.
             DropdownMenuItem(
+                modifier = glassMenuOption(),
                 text = { Text(stringResource(Res.string.help_and_feedback), style = typo().bodyMedium) },
                 leadingIcon = { Icon(SimpIcons.Help, contentDescription = null) },
                 onClick = {
@@ -1255,6 +1273,7 @@ private fun HomeAccountButton(
                 },
             )
             DropdownMenuItem(
+                modifier = glassMenuOption(),
                 text = { Text("My listening insights", style = typo().bodyMedium) },
                 onClick = {
                     menuOpen = false
@@ -1282,7 +1301,7 @@ private fun AccountAvatar(
     val avatarModifier =
         Modifier
             .size(size)
-            .glassDepth(CircleShape, clipWhenDisabled = true)
+            .glassPortrait()
             .then(modifier)
     if (signedIn && !thumbnailUrl.isNullOrBlank()) {
         AsyncImage(
@@ -1404,10 +1423,10 @@ fun SongRowsShelf(
         }
         LazyHorizontalGrid(
             rows = GridCells.Fixed(rows),
-            // Rows of 64dp; 56dp on Android, where Home packs tighter (QuickPicksItem pads to match).
+            // Leave space for the raised label and gaps between glass rows.
             modifier =
                 Modifier
-                    .height((if (compact) 56.dp else 64.dp) * rows)
+                    .height(((if (compact) 56.dp else 64.dp) + if (LocalLiquidGlassEnabled.current) 14.dp else 0.dp) * rows)
                     .mouseDragScroll(lazyListState, snapperFlingBehavior),
             state = lazyListState,
             flingBehavior = snapperFlingBehavior,

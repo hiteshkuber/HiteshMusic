@@ -657,8 +657,14 @@ private fun LibraryFilterRow(
                 SimpIcons.FormatListBulleted,
                 stringResource(if (alphabetical) Res.string.alphabetical else Res.string.recents),
             ) { sortMenu = true }
-            DropdownMenu(expanded = sortMenu, onDismissRequest = { sortMenu = false }) {
+            DropdownMenu(
+                expanded = sortMenu, onDismissRequest = { sortMenu = false },
+                modifier = glassMenuFrame(),
+                shape = glassMenuShape(),
+                containerColor = glassMenuColor(),
+            ) {
                 DropdownMenuItem(
+                    modifier = glassMenuOption(),
                     text = { Text(stringResource(Res.string.recents), style = typo().bodyMedium) },
                     onClick = {
                         onSortChange(false)
@@ -666,6 +672,7 @@ private fun LibraryFilterRow(
                     },
                 )
                 DropdownMenuItem(
+                    modifier = glassMenuOption(),
                     text = { Text(stringResource(Res.string.alphabetical), style = typo().bodyMedium) },
                     onClick = {
                         onSortChange(true)

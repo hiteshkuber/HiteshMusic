@@ -51,6 +51,8 @@ fun ReviewDialog(
 ) {
     val uriHandler = LocalUriHandler.current
     AlertDialog(
+        modifier = glassDialogFrame(),
+        containerColor = glassPanelColor(),
         properties =
             DialogProperties(
                 dismissOnBackPress = false,
@@ -60,7 +62,7 @@ fun ReviewDialog(
             onDismissRequest.invoke()
         },
         confirmButton = {
-            TextButton(onClick = {
+            TextButton(modifier = glassDialogAction(), onClick = {
                 onDoneReview.invoke()
                 uriHandler.openUri("https://github.com/maxrave-dev/SimpMusic")
             }) {
@@ -71,7 +73,7 @@ fun ReviewDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = {
+            TextButton(modifier = glassDialogAction(), onClick = {
                 onDismissRequest.invoke()
             }) {
                 Text(
