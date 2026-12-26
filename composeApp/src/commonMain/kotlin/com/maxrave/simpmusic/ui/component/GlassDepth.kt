@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -44,41 +45,57 @@ import com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled
 internal fun Modifier.glassDepth(
     shape: Shape,
     raised: Boolean = true,
+    artwork: Boolean = false,
     clipWhenDisabled: Boolean = false,
     dark: Boolean = LocalIsDarkTheme.current || LocalForceDarkText.current,
 ): Modifier {
     if (!LocalLiquidGlassEnabled.current) return if (clipWhenDisabled) clip(shape) else this
     val accent = MaterialTheme.colorScheme.primary
-    val strength = if (raised) 1f else 0.55f
+    val strength = if (raised) 1f else 0.76f
     val rim =
         remember(dark, strength, accent) {
             Brush.linearGradient(
-                0f to Color.White.copy(alpha = 0.62f * strength),
-                0.32f to Color.White.copy(alpha = 0.12f * strength),
+                0f to Color.White.copy(alpha = 0.86f * strength),
+                0.32f to Color.White.copy(alpha = 0.22f * strength),
                 0.68f to Color.Black.copy(alpha = (if (dark) 0.24f else 0.14f) * strength),
-                1f to accent.copy(alpha = 0.45f * strength),
+                1f to accent.copy(alpha = 0.64f * strength),
             )
         }
-    val base = if (raised) shadow(5.dp, shape, clip = false) else this
+    val base = if (raised) shadow(10.dp, shape, clip = false) else this
     return base
-        .border(1.dp, rim, shape)
+        .border(if (raised) 1.4.dp else 1.dp, rim, shape)
         .clip(shape)
         .drawWithCache {
             // Keep the center clear for labels and cover art. The lower edge
             // picks up a small reflection of the user's theme color.
-            val tint = 0.055f + 0.09f * LiquidGlassLook.frosting - 0.045f * LiquidGlassLook.clearing
+            val tint = 0.095f + 0.12f * LiquidGlassLook.frosting - 0.065f * LiquidGlassLook.clearing
             val wash = accent.copy(alpha = tint * strength)
+            val body = (if (dark) Color.White else Color.Black).copy(alpha = strength * if (dark) 0.055f else 0.035f)
+            // Light catches a thin bevel independently of the height of the card.
+            val lip = (3.dp.toPx() / size.height.coerceAtLeast(1f)).coerceIn(0.003f, 0.10f)
+            val shine = if (artwork) 0.52f else strength
+            val glint =
+                Brush.radialGradient(
+                    colors = listOf(Color.White.copy(alpha = 0.18f * shine), Color.White.copy(alpha = 0f)),
+                    center = Offset(size.width * 0.17f, -size.height * 0.18f),
+                    radius = (size.minDimension * 0.92f).coerceAtLeast(1f),
+                )
             val reflection =
                 Brush.verticalGradient(
-                    0f to Color.White.copy(alpha = (if (dark) 0.17f else 0.32f) * strength),
+                    0f to Color.White.copy(alpha = (if (dark) 0.44f else 0.60f) * shine),
+                    lip to Color.White.copy(alpha = 0.14f * shine),
                     0.33f to Color.White.copy(alpha = 0f),
                     0.79f to Color.Black.copy(alpha = 0f),
-                    0.96f to Color.Black.copy(alpha = 0.075f * strength),
-                    1f to accent.copy(alpha = 0.14f * strength),
+                    1f - lip to Color.Black.copy(alpha = 0.18f * shine),
+                    1f to accent.copy(alpha = 0.35f * shine),
                 )
             onDrawWithContent {
-                drawRect(wash)
+                if (!artwork) {
+                    drawRect(body)
+                    drawRect(wash)
+                }
                 drawContent()
+                drawRect(glint)
                 drawRect(reflection)
             }
         }
@@ -93,3 +110,33 @@ internal fun Modifier.glassRow(forceDark: Boolean): Modifier =
     } else {
         this
     }
+
+// Covers have their own clear lens. Preserve the original pixels through the center.
+@Composable
+internal fun Modifier.glassCover(shape: Shape): Modifier =
+    glassDepth(shape, raised = false, artwork = true, clipWhenDisabled = true)
+
+// A shared light source for the navigation content, outside individual scrolling items.
+// Draw after opaque page fills so the corners remain visible across destinations.
+@Composable
+internal fun Modifier.glassLighting(enabled: Boolean): Modifier {
+    if (!enabled || !LocalLiquidGlassEnabled.current) return this
+    val colors = MaterialTheme.colorScheme
+    val opacity = if (LocalIsDarkTheme.current) 0.095f else 0.065f
+    return drawWithCache {
+        val radius = (size.minDimension * 0.92f).coerceAtLeast(1f)
+        fun light(color: Color, center: Offset) =
+            Brush.radialGradient(
+                listOf(color.copy(alpha = opacity), color.copy(alpha = 0f)),
+                center = center,
+                radius = radius,
+            )
+        val top = light(colors.primary, Offset.Zero)
+        val bottom = light(colors.tertiary, Offset(size.width, size.height))
+        onDrawWithContent {
+            drawContent()
+            drawRect(top)
+            drawRect(bottom)
+        }
+    }
+}

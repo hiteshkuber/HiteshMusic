@@ -58,7 +58,7 @@ fun LoadingDialog(
                 modifier = Modifier.wrapContentSize(),
             ) {
                 Surface(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().glassDepth(MaterialTheme.shapes.large),
                     shape = MaterialTheme.shapes.large,
                     color = rememberSurfaceDarkColors().container,
                     contentColor = rememberSurfaceDarkColors().content,

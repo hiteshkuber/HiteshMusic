@@ -375,7 +375,7 @@ fun FullscreenLyricsContent(
                             modifier =
                                 Modifier
                                     .size(45.dp)
-                                    .clip(ArtworkShape),
+                                    .glassCover(ArtworkShape),
                         )
 
                         Spacer(modifier = Modifier.width(12.dp))
@@ -935,7 +935,7 @@ private fun FullscreenLyricsLandscape(
                                 Modifier
                                     .padding(horizontal = 20.dp)
                                     .size(artworkSize)
-                                    .clip(ArtworkShape),
+                                    .glassCover(ArtworkShape),
                         )
                         Spacer(modifier = Modifier.height(20.dp))
                         when (nowPlayingStyle) {

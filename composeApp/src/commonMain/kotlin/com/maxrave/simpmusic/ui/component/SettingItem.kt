@@ -84,13 +84,14 @@ fun SettingItem(
     // row at all, so it could not do the job it existed for. Clearing a child flag now belongs to the
     // logout that invalidates it (SettingsViewModel: setSpotifyLogIn, logOutDiscord, logOutLastfm,
     // setUsedAccount, logOutAllYouTube, setAIApiKey), which is a real event and cannot misfire.
-    val dividerColor = MaterialTheme.colorScheme.outlineVariant
+    val dividerColor = if (com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled.current) Color.Transparent else MaterialTheme.colorScheme.outlineVariant
     // The disabled colour the sheets use (SurfaceDarkColors.disabled). TextStyle.greyScale() alone
     // left a disabled title as bright as an enabled one, because the title passes its own colour,
     // and an enabled subtitle is already grey.
     val disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f)
     Box(
         Modifier
+            .glassRow(false)
             // Rows separate themselves: a hairline along the top, from where the text starts to the
             // card's far edge (mirrored right-to-left). SettingGroup leaves the first row's undrawn,
             // so a row hidden by a condition never leaves a stray line at the top of the card.

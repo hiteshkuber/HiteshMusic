@@ -318,7 +318,7 @@ fun SongFullWidthItems(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
-                                        .clip(ArtworkShape),
+                                        .glassCover(ArtworkShape),
                             )
                         } else {
                             Text(
@@ -482,7 +482,7 @@ fun SuggestItems(
                                 Modifier
                                     .wrapContentHeight()
                                     .fillMaxWidth()
-                                    .clip(ArtworkShape),
+                                    .glassCover(ArtworkShape),
                         )
                     }
                 }
@@ -675,7 +675,7 @@ fun PlaylistFullWidthItems(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .clip(ArtworkShape),
+                            .glassCover(ArtworkShape),
                 )
             }
             Column(
@@ -803,7 +803,7 @@ fun ArtistFullWidthItems(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .clip(CircleShape),
+                            .glassCover(CircleShape),
                 )
             }
             Column(

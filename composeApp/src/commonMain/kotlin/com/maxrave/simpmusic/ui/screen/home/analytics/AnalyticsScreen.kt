@@ -20,6 +20,8 @@
 
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
+import com.maxrave.simpmusic.ui.component.glassCover
+import com.maxrave.simpmusic.ui.component.glassDepth
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import kotlinx.datetime.plus
 import kotlinx.datetime.minus
@@ -698,7 +700,7 @@ private fun DayRangePill(
                 Modifier
                     .height(48.dp)
                     .liquidGlass(backdrop, RoundedCornerShape(24.dp), highlight = Highlight(width = 1.dp))
-                    .clip(RoundedCornerShape(24.dp))
+                    .glassDepth(RoundedCornerShape(24.dp), clipWhenDisabled = true)
                     .clickable { expanded = true }
                     .padding(horizontal = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -968,7 +970,7 @@ private fun LandscapeHeader(
             ArtworkImage(
                 url = topTrack.second.thumbnails,
                 onBitmap = onBitmap,
-                modifier = Modifier.size(LANDSCAPE_ARTWORK).clip(ArtworkShape),
+                modifier = Modifier.size(LANDSCAPE_ARTWORK).glassCover(ArtworkShape),
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(

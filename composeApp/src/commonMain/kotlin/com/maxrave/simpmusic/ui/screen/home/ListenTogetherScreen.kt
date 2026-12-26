@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -907,7 +908,7 @@ private fun Suggestions(
                 Box(
                     Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(10.dp))
+                        .glassDepth(RoundedCornerShape(10.dp), clipWhenDisabled = true)
                         .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f)),
                 )
                 Column(Modifier.weight(1f)) {
@@ -1096,7 +1097,7 @@ private fun RoomQrDialog(
             modifier =
                 Modifier
                     .width(320.dp)
-                    .clip(CARD_SHAPE)
+                    .glassDepth(CARD_SHAPE, clipWhenDisabled = true)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1144,7 +1145,7 @@ private fun MemberActionDialog(
             modifier =
                 Modifier
                     .width(320.dp)
-                    .clip(CARD_SHAPE)
+                    .glassDepth(CARD_SHAPE, clipWhenDisabled = true)
                     .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .padding(20.dp),
         ) {
@@ -1195,7 +1196,7 @@ private fun Surface(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clip(CARD_SHAPE)
+                .glassDepth(CARD_SHAPE, clipWhenDisabled = true)
                 .background(
                     tint?.copy(alpha = 0.07f) ?: MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.06f),
                 ).border(
@@ -1532,7 +1533,7 @@ private fun CodeInput(
                             Modifier
                                 .weight(1f)
                                 .height(52.dp)
-                                .clip(RoundedCornerShape(14.dp))
+                                .glassDepth(RoundedCornerShape(14.dp), clipWhenDisabled = true)
                                 .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.08f))
                                 .then(
                                     if (isCaret) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(14.dp)) else Modifier,

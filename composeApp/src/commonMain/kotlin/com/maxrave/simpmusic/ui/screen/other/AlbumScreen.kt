@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -460,7 +461,7 @@ fun AlbumScreen(
                                                         modifier =
                                                             Modifier
                                                                 .size(280.dp)
-                                                                .clip(ArtworkShape),
+                                                                .glassCover(ArtworkShape),
                                                     )
                                                     Column(
                                                         modifier = Modifier.weight(1f),

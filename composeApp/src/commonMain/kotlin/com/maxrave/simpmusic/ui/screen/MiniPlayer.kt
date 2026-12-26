@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen
 
+import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -453,7 +454,7 @@ fun MiniPlayer(
                                     modifier =
                                         Modifier
                                             .size(if (isFlat) 26.dp else 40.dp)
-                                            .clip(if (isFlat) CircleShape else ArtworkShape),
+                                            .glassCover(if (isFlat) CircleShape else ArtworkShape),
                                 )
                             }
                             Spacer(modifier = Modifier.width(10.dp))
@@ -773,7 +774,7 @@ fun MiniPlayer(
                             modifier =
                                 Modifier
                                     .size(32.dp)
-                                    .clip(ArtworkShape)
+                                    .glassCover(ArtworkShape)
                                     .hoverable(artworkInteraction),
                             contentAlignment = Alignment.Center,
                         ) {

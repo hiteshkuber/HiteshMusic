@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.ui.component.glassCover
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
@@ -303,7 +304,7 @@ private fun SeedItem(
     val shape: Shape = if (isArtist) CircleShape else ArtworkShape
     Column(
         modifier
-            .clip(ArtworkShape)
+            .glassCover(ArtworkShape)
             .clickable(onClick = onClick)
             .padding(horizontal = ITEM_PADDING_X, vertical = ITEM_PADDING_Y),
         horizontalAlignment = if (isArtist) Alignment.CenterHorizontally else Alignment.Start,

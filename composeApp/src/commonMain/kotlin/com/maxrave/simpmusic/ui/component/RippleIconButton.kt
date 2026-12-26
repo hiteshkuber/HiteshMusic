@@ -42,7 +42,7 @@ fun RippleIconButton(
 ) {
     IconButton(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.glassDepth(androidx.compose.foundation.shape.CircleShape, raised = false),
     ) {
         Icon(
             imageVector,

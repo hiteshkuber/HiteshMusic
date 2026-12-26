@@ -19,6 +19,8 @@
 
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.ui.component.glassCover
+import com.maxrave.simpmusic.ui.component.glassDepth
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -81,7 +83,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
@@ -372,7 +373,7 @@ private fun NowPlayingM3ExpressiveLayout(
                                 containerColor = colorScheme.surfaceContainerHigh,
                                 contentColor = colorScheme.onSurface,
                             ),
-                        modifier = Modifier.size(44.dp),
+                        modifier = Modifier.size(44.dp).glassDepth(CircleShape),
                     ) {
                         Icon(
                             imageVector = state.dismissIcon,
@@ -419,7 +420,7 @@ private fun NowPlayingM3ExpressiveLayout(
                                 containerColor = colorScheme.surfaceContainerHigh,
                                 contentColor = colorScheme.onSurface,
                             ),
-                        modifier = Modifier.size(44.dp),
+                        modifier = Modifier.size(44.dp).glassDepth(RoundedCornerShape(14.dp)),
                     ) {
                         Icon(
                             imageVector = SimpIcons.MoreVert,
@@ -731,9 +732,7 @@ internal fun ExpressiveTrackInfoRow(
                         .heightIn(0.dp, 55.dp)
                         .width(55.dp)
                         .padding(end = 10.dp)
-                        .clip(
-                            ArtworkShape,
-                        ).align(Alignment.CenterVertically),
+                        .glassCover(ArtworkShape).align(Alignment.CenterVertically),
             )
         }
 
@@ -794,7 +793,7 @@ internal fun ExpressiveTrackInfoRow(
                         containerColor = colorScheme.surfaceContainerHigh,
                         contentColor = colorScheme.onSurface,
                     ),
-                modifier = Modifier.size(48.dp),
+                modifier = Modifier.size(48.dp).glassDepth(CircleShape),
             ) {
                 YouTubeLikedGlyph(liked = state.likeStatus, pending = state.youTubeLikePending, videoId = state.videoId)
             }

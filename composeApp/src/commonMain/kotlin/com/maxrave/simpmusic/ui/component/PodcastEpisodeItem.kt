@@ -72,6 +72,7 @@ fun PodcastEpisodeFullWidthItem(
     Box(
         modifier =
             modifier
+                .glassRow(false)
                 .clickable { onClick(episode.videoId) }
                 .animateContentSize(),
     ) {

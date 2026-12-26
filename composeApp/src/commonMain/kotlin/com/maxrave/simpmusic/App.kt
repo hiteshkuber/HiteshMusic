@@ -20,6 +20,7 @@
 
 package com.maxrave.simpmusic
 
+import com.maxrave.simpmusic.ui.component.glassLighting
 import com.maxrave.simpmusic.ui.tips.TipLayer
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import androidx.compose.animation.AnimatedVisibility
@@ -842,7 +843,8 @@ fun App(
                                                 } else {
                                                     Modifier
                                                 },
-                                            ).hazeSource(hazeState),
+                                            ).hazeSource(hazeState)
+                                                .glassLighting(enabled = !isInFullscreen && !isShowNowPlaylistScreen),
                                     ) {
                                         CompositionLocalProvider(
                                             LocalAppDialogOpen provides appDialogOpen,

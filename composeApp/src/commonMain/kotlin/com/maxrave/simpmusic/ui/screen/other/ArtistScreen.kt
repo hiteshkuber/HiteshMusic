@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
+import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import simpmusic.composeapp.generated.resources.artist
 import simpmusic.composeapp.generated.resources.share_as_image
@@ -1479,7 +1480,7 @@ private fun YouAndArtistSection(
                     model = song.thumbnails,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(40.dp).clip(ArtworkShape),
+                    modifier = Modifier.size(40.dp).glassCover(ArtworkShape),
                 )
                 ArtistYouFact(
                     stringResource(Res.string.artist_you_top_song),

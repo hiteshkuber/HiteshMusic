@@ -299,7 +299,7 @@ fun DesktopSidebar(
                             Box(
                                 Modifier
                                     .size(48.dp)
-                                    .clip(ArtworkShape)
+                                    .glassCover(ArtworkShape)
                                     .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                                 contentAlignment = Alignment.Center,
                             ) { collection.icon() }

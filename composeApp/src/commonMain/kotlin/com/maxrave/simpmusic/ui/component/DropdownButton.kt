@@ -59,6 +59,7 @@ fun DropdownButton(
             OutlinedTextField(
                 modifier =
                     Modifier
+                        .glassDepth(RoundedCornerShape(40))
                         .menuAnchor(type = ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                         .widthIn(1.dp, Dp.Infinity),
                 textStyle = typo().bodyMedium,

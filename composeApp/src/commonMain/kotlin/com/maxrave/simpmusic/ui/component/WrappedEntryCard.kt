@@ -42,7 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
@@ -119,7 +118,7 @@ internal fun EntryCard(
     picture: @Composable BoxScope.() -> Unit,
 ) {
     ElevatedCard(
-        modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
+        modifier = modifier.fillMaxWidth().glassDepth(RoundedCornerShape(CARD_RADIUS)).clickable(onClick = onClick),
         shape = RoundedCornerShape(CARD_RADIUS),
         elevation = CardDefaults.elevatedCardElevation(),
         // `elevatedCardColors`' own container is `surfaceContainerLow`, which on the Analytics page
@@ -132,7 +131,7 @@ internal fun EntryCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(COVER_SIZE).clip(ArtworkShape),
+                modifier = Modifier.size(COVER_SIZE).glassCover(ArtworkShape),
                 content = picture,
             )
             Spacer(Modifier.width(14.dp))

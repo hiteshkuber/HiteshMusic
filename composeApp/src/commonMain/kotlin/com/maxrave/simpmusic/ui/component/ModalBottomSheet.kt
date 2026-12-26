@@ -2144,6 +2144,7 @@ fun SheetSurface(
             Modifier
                 .padding(start = inset, end = inset, bottom = inset)
                 .then(modifier)
+                .glassDepth(shape, raised = false)
                 // Measured inside the inset, so the reading does not move as the inset does.
                 .onSizeChanged { cardHeightPx = it.height }
                 .drawInteractiveGlass(
@@ -2237,7 +2238,7 @@ fun SheetItemHeader(
                     // 40dp from a 24dp edge centres the artwork on the rows' icon column (20 + 12 + 12),
                     // and the 14dp gap starts the text at 78dp, where every ActionButton label starts.
                     .size(40.dp)
-                    .clip(ArtworkShape),
+                    .glassCover(ArtworkShape),
         )
         Spacer(modifier = Modifier.width(14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -2291,6 +2292,7 @@ fun ActionButton(
             Modifier
                 .fillMaxWidth()
                 .wrapContentHeight(Alignment.CenterVertically)
+                .glassRow(false)
                 .then(
                     if (enable) Modifier.clickable { onClick.invoke() } else Modifier.greyScale(),
                 ),
@@ -2337,6 +2339,7 @@ fun CheckBoxActionButton(
         modifier =
             Modifier
                 .wrapContentSize(align = Alignment.Center)
+                .glassRow(false)
                 .clickable {
                     stateChecked = !stateChecked
                     onChangeListener(stateChecked)

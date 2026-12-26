@@ -125,7 +125,7 @@ fun OfflineErrorState(
             Spacer(modifier = Modifier.height(28.dp))
             Button(
                 onClick = if (offlineOnly) onOpenDownloaded else onRetry,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().glassDepth(RoundedCornerShape(50)),
                 shape = RoundedCornerShape(50),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.onBackground,

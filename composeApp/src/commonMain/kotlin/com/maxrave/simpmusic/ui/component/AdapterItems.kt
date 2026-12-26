@@ -275,9 +275,7 @@ fun HomeSectionHeader(
                     Modifier
                         .padding(end = 10.dp)
                         .size(36.dp)
-                        .clip(
-                            CircleShape,
-                        ),
+                        .glassCover(CircleShape),
             )
         }
         Column(
@@ -325,7 +323,7 @@ fun SectionHeaderButton(
         TextButton(
             onClick = onClick,
             // Any non-zero minimum here keeps TextButton's own 40dp minimum height from applying.
-            modifier = Modifier.defaultMinSize(minHeight = 1.dp),
+            modifier = Modifier.defaultMinSize(minHeight = 1.dp).glassDepth(CircleShape, raised = false),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
             colors =
                 ButtonDefaults
@@ -770,9 +768,7 @@ fun HomeItemContentPlaylist(
                     modifier =
                         (if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.size(thumbSize))
                             .aspectRatio(1f)
-                            .clip(
-                                ArtworkShape,
-                            ).hoverZoom(hovered),
+                            .glassCover(ArtworkShape).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -941,9 +937,7 @@ fun QuickPicksItem(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(44.dp)
-                        .clip(
-                            ArtworkShape,
-                        ),
+                        .glassCover(ArtworkShape),
             )
             Column(
                 Modifier
@@ -1074,9 +1068,7 @@ fun HomeItemSong(
                     modifier =
                         Modifier
                             .then(if (fillMaxWidth) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.size(160.dp))
-                            .clip(
-                                ArtworkShape,
-                            ).hoverZoom(hovered),
+                            .glassCover(ArtworkShape).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -1179,9 +1171,7 @@ fun HomeItemVideo(
                         Modifier
                             .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.height(160.dp))
                             .aspectRatio(16f / 9f)
-                            .clip(
-                                ArtworkShape,
-                            ).hoverZoom(hovered),
+                            .glassCover(ArtworkShape).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -1296,9 +1286,7 @@ fun HomeItemArtist(
                     Modifier
                         .align(Alignment.CenterHorizontally)
                         .then(if (fillMaxWidth) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.size(160.dp))
-                        .clip(
-                            CircleShape,
-                        ),
+                        .glassCover(CircleShape),
             )
             Text(
                 text = data.title,
@@ -1415,9 +1403,7 @@ fun ItemVideoChart(
                         .align(Alignment.CenterHorizontally)
                         .width(280.dp)
                         .height(160.dp)
-                        .clip(
-                            ArtworkShape,
-                        ),
+                        .glassCover(ArtworkShape),
             )
             Row {
                 Text(
@@ -1527,7 +1513,7 @@ fun ItemArtistChart(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(60.dp)
-                        .clip(thumbnailShape),
+                        .glassCover(thumbnailShape),
             )
             Column(
                 Modifier
@@ -1635,9 +1621,7 @@ fun ItemTrackChart(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(50.dp)
-                        .clip(
-                            ArtworkShape,
-                        ),
+                        .glassCover(ArtworkShape),
             )
             Column(
                 Modifier

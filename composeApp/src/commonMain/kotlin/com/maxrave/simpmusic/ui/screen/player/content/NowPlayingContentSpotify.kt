@@ -21,6 +21,8 @@
 
 package com.maxrave.simpmusic.ui.screen.player.content
 
+import com.maxrave.simpmusic.ui.component.glassCover
+import com.maxrave.simpmusic.ui.component.glassDepth
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.AnimatedVisibility
@@ -617,9 +619,7 @@ fun NowPlayingContentSpotify(
                                                                     .aspectRatio(if (!state.screenData.isVideo) 1f else 16f / 9)
                                                             },
                                                         ).background(Color.Transparent)
-                                                        .clip(
-                                                            ArtworkShape,
-                                                        ).alpha(
+                                                        .glassCover(ArtworkShape).alpha(
                                                             if (!state.screenData.isVideo || !state.shouldShowVideo) 1f else 0f,
                                                         ),
                                             )
@@ -717,7 +717,7 @@ fun NowPlayingContentSpotify(
                                                                             Modifier
                                                                                 .size(48.dp)
                                                                                 .aspectRatio(1f)
-                                                                                .clip(CircleShape),
+                                                                                .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                                         onClick = {
                                                                             actions.onUIEvent(UIEvent.Backward)
                                                                         },
@@ -741,7 +741,7 @@ fun NowPlayingContentSpotify(
                                                                             Modifier
                                                                                 .size(48.dp)
                                                                                 .aspectRatio(1f)
-                                                                                .clip(CircleShape),
+                                                                                .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                                         onClick = {
                                                                             actions.onUIEvent(UIEvent.Forward)
                                                                         },
@@ -831,7 +831,7 @@ fun NowPlayingContentSpotify(
                                                         .padding(3.dp)
                                                         .fillMaxWidth()
                                                         .aspectRatio(1f)
-                                                        .clip(ArtworkShape),
+                                                        .glassCover(ArtworkShape),
                                             )
                                         }
                                     }
@@ -1083,7 +1083,7 @@ fun NowPlayingContentSpotify(
                                                         Modifier
                                                             .size(24.dp)
                                                             .aspectRatio(1f)
-                                                            .clip(CircleShape),
+                                                            .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                     onClick = {
                                                         actions.onShowInfo()
                                                     },
@@ -1101,7 +1101,7 @@ fun NowPlayingContentSpotify(
                                                             Modifier
                                                                 .size(24.dp)
                                                                 .aspectRatio(1f)
-                                                                .clip(CircleShape),
+                                                                .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                         onClick = { showOutputSheet = true },
                                                     ) {
                                                         Icon(
@@ -1136,7 +1136,7 @@ fun NowPlayingContentSpotify(
                                                 Box(modifier = Modifier.size(24.dp)) {
                                                     FeatureTip("player_comments", Modifier.requiredSize(28.dp)) {
                                                         IconButton(
-                                                            modifier = Modifier.fillMaxSize().clip(CircleShape),
+                                                            modifier = Modifier.fillMaxSize().glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                             onClick = {
                                                                 actions.onShowComments()
                                                             },
@@ -1161,7 +1161,7 @@ fun NowPlayingContentSpotify(
                                                         Modifier
                                                             .size(24.dp)
                                                             .aspectRatio(1f)
-                                                            .clip(CircleShape),
+                                                            .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                     onClick = {
                                                         actions.onShowAddToPlaylist()
                                                     },
@@ -1180,7 +1180,7 @@ fun NowPlayingContentSpotify(
                                                             Modifier
                                                                 .size(24.dp)
                                                                 .aspectRatio(1f)
-                                                                .clip(CircleShape),
+                                                                .glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
                                                         onClick = {
                                                             actions.onShowQueue()
                                                         },
@@ -1884,9 +1884,7 @@ internal fun NowPlayingTrackInfoRow(
                         .heightIn(0.dp, 55.dp)
                         .width(55.dp)
                         .padding(end = 10.dp)
-                        .clip(
-                            ArtworkShape,
-                        ).align(Alignment.CenterVertically),
+                        .glassCover(ArtworkShape).align(Alignment.CenterVertically),
             )
         }
 

@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.component.taste
 
+import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -195,7 +196,7 @@ private fun TasteRowCard(
 ) {
     val container = libraryCardColor()
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+        modifier = Modifier.fillMaxWidth().glassDepth(RoundedCornerShape(CARD_RADIUS)).then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(CARD_RADIUS),
         // Flat, like the collection cards above it on the Your library tab.
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),
@@ -285,7 +286,7 @@ private fun TasteReadingCard(
 ) {
     val container = libraryCardColor()
     ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().glassDepth(RoundedCornerShape(CARD_RADIUS)),
         shape = RoundedCornerShape(CARD_RADIUS),
         // Flat, like the collection cards above it on the Your library tab.
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 0.dp),

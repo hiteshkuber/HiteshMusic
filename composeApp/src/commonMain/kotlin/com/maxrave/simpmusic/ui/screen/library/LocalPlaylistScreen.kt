@@ -19,6 +19,7 @@
 
 package com.maxrave.simpmusic.ui.screen.library
 
+import com.maxrave.simpmusic.ui.component.glassCover
 import simpmusic.composeapp.generated.resources.playlist
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import androidx.compose.animation.AnimatedVisibility
@@ -774,7 +775,7 @@ fun LocalPlaylistScreen(
                                             modifier =
                                                 Modifier
                                                     .size(280.dp)
-                                                    .clip(ArtworkShape),
+                                                    .glassCover(ArtworkShape),
                                         )
                                         Column(
                                             modifier = Modifier.weight(1f),
