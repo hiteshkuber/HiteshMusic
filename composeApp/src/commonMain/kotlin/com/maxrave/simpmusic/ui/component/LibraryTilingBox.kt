@@ -196,7 +196,7 @@ private fun WideCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().height(132.dp).glassDepth(CardShape),
+        modifier = Modifier.fillMaxWidth().height(132.dp),
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = container),
     ) {
@@ -247,7 +247,7 @@ private fun CollectionCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.height(118.dp).glassDepth(CardShape),
+        modifier = modifier.height(118.dp),
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = container),
     ) {

@@ -19,8 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.ui.component.glassRow
-import com.maxrave.simpmusic.ui.component.glassCover
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
@@ -260,7 +258,7 @@ fun NotificationItem(
     ) {
         Column {
             Row(
-                Modifier.glassRow(false).clickable {
+                Modifier.clickable {
                     navController.navigate(
                         ArtistDestination(
                             channelId = notification.channelId,
@@ -347,7 +345,6 @@ fun BlogNotificationItem(notification: NotificationEntity) {
         Row(
             Modifier
                 .fillMaxWidth()
-                .glassRow(false)
                 .clickable(enabled = !link.isNullOrEmpty()) {
                     link?.let { uriHandler.openUri(it) }
                 },
@@ -434,7 +431,9 @@ fun ItemAlbumNotification(
                     Modifier
                         .align(Alignment.CenterHorizontally)
                         .size(150.dp)
-                        .glassCover(ArtworkShape),
+                        .clip(
+                            ArtworkShape,
+                        ),
             )
             Text(
                 text = title,

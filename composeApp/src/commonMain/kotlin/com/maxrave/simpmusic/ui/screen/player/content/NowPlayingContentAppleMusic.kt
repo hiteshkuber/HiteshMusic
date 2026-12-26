@@ -19,8 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.player.content
 
-import com.maxrave.simpmusic.ui.component.glassCover
-import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.LinearEasing
@@ -764,7 +762,7 @@ private fun AppleMusicMainView(
                                     error = rememberHolderPainter(),
                                     contentDescription = null,
                                     contentScale = ContentScale.Crop,
-                                    modifier = Modifier.size(55.dp).glassCover(ArtworkShape),
+                                    modifier = Modifier.size(55.dp).clip(ArtworkShape),
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
                                 Column(modifier = Modifier.weight(1f)) {
@@ -1106,7 +1104,7 @@ private fun AppleMusicArtworkPage(
                                     .size(width = frameWidth, height = frameHeight)
                                     // A vertical video stands clear of the screen edges, so it is rounded
                                     // like a card; wide ones run edge to edge and stay square.
-                                    .then(if (ratio < 1f) Modifier.glassCover(ArtworkShape) else Modifier),
+                                    .then(if (ratio < 1f) Modifier.clip(ArtworkShape) else Modifier),
                         ) {
                             MediaPlayerViewWithSubtitle(
                                 playerName = MAIN_PLAYER,
@@ -1150,7 +1148,7 @@ private fun AppleMusicArtworkPage(
                                             ) {
                                                 IconButton(
                                                     onClick = { actions.onUIEvent(UIEvent.Backward) },
-                                                    modifier = Modifier.size(48.dp).glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
+                                                    modifier = Modifier.size(48.dp).clip(CircleShape),
                                                 ) {
                                                     Icon(
                                                         imageVector = SimpIcons.Replay5,
@@ -1161,7 +1159,7 @@ private fun AppleMusicArtworkPage(
                                                 }
                                                 IconButton(
                                                     onClick = { actions.onUIEvent(UIEvent.Forward) },
-                                                    modifier = Modifier.size(48.dp).glassDepth(CircleShape, raised = false, clipWhenDisabled = true),
+                                                    modifier = Modifier.size(48.dp).clip(CircleShape),
                                                 ) {
                                                     Icon(
                                                         imageVector = SimpIcons.Forward5,

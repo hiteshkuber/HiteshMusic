@@ -19,7 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home.analytics
 
-import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -287,7 +286,7 @@ internal fun MilestoneCard(
         milestone.next?.let { next -> ((milestone.total - reached).toFloat() / (next - reached)).coerceIn(0f, 1f) } ?: 1f
     Column(
         modifier
-            .glassDepth(RoundedCornerShape(12.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f))
             .padding(10.dp),
     ) {

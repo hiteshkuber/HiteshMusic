@@ -31,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
@@ -69,7 +70,7 @@ fun MoodCategoryCard(
             modifier
                 .fillMaxWidth()
                 .aspectRatio(2f)
-                .glassDepth(RoundedCornerShape(10.dp), clipWhenDisabled = true)
+                .clip(RoundedCornerShape(10.dp))
                 .angledGradientBackground(
                     colors = playlistTitleGradient(title),
                     degrees = 45f,
@@ -112,7 +113,7 @@ fun MoodCategoryCard(
                         .offset(x = 8.dp, y = 12.dp)
                         .size(64.dp)
                         .rotate(25f)
-                        .glassCover(ArtworkShape),
+                        .clip(ArtworkShape),
             )
         }
         Text(

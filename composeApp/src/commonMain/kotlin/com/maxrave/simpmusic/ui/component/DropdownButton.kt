@@ -59,7 +59,6 @@ fun DropdownButton(
             OutlinedTextField(
                 modifier =
                     Modifier
-                        .glassDepth(RoundedCornerShape(40))
                         .menuAnchor(type = ExposedDropdownMenuAnchorType.PrimaryNotEditable)
                         .widthIn(1.dp, Dp.Infinity),
                 textStyle = typo().bodyMedium,
@@ -77,15 +76,9 @@ fun DropdownButton(
                         focusedContainerColor = Transparent,
                     ),
             )
-            ExposedDropdownMenu(
-                expanded = expanded, onDismissRequest = { expanded = false },
-                modifier = glassMenuFrame(),
-                shape = glassMenuShape(),
-                containerColor = glassMenuColor(),
-            ) {
+            ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 items.forEachIndexed { index, s ->
                     DropdownMenuItem(
-                        modifier = glassMenuOption(),
                         text = { Text(s, style = typo().bodyMedium) },
                         onClick = {
                             selected = s

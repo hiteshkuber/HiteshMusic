@@ -20,12 +20,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.expect.ui.PlatformBackdrop
-import com.maxrave.simpmusic.ui.component.liquidGlass
-import com.maxrave.simpmusic.ui.component.glassPortrait
-import com.maxrave.simpmusic.ui.component.glassMenuColor
-import com.maxrave.simpmusic.ui.component.glassMenuOption
-import com.maxrave.simpmusic.ui.component.glassPanel
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import com.maxrave.ktorext.getEngine
@@ -82,6 +76,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -102,6 +97,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
@@ -147,6 +143,7 @@ import com.maxrave.simpmusic.expect.openUrl
 import com.maxrave.simpmusic.expect.ui.DesktopMiniPlayerClearance
 import com.maxrave.simpmusic.expect.ui.HorizontalScrollBar
 import com.maxrave.simpmusic.expect.ui.VerticalScrollBar
+import com.maxrave.simpmusic.expect.ui.PlatformBackdrop
 import com.maxrave.simpmusic.expect.ui.layerBackdrop
 import com.maxrave.simpmusic.expect.ui.rememberBackdrop
 import com.maxrave.simpmusic.extension.angledGradientBackground
@@ -171,6 +168,8 @@ import com.maxrave.simpmusic.ui.component.HomeItem
 import com.maxrave.simpmusic.ui.component.HomeItemContentPlaylist
 import com.maxrave.simpmusic.ui.component.HomeSectionHeader
 import com.maxrave.simpmusic.ui.component.ItemArtistChart
+import com.maxrave.simpmusic.ui.component.drawInteractiveGlass
+import com.maxrave.simpmusic.ui.component.liquidGlass
 import com.maxrave.simpmusic.ui.component.LocalAppDialogOpen
 import com.maxrave.simpmusic.ui.component.LocalNowPlayingOpen
 import com.maxrave.simpmusic.ui.component.LocalUserStarted
@@ -202,6 +201,7 @@ import com.maxrave.simpmusic.ui.navigation.destination.list.PlaylistDestination
 import com.maxrave.simpmusic.ui.navigation.destination.home.AnalyticsDestination
 import com.maxrave.simpmusic.ui.screen.library.LibraryDynamicPlaylistType
 import com.maxrave.simpmusic.ui.theme.ArtworkShape
+import com.maxrave.simpmusic.ui.theme.LocalIsDarkTheme
 import com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled
 import com.maxrave.simpmusic.ui.theme.desktopPanelDark
 import com.maxrave.simpmusic.ui.theme.typo
@@ -1195,19 +1195,22 @@ private fun HomeAccountButton(
                 else -> Res.string.good_night
             },
         )
+    val glass = LocalLiquidGlassEnabled.current
+    val menuShape = RoundedCornerShape(16.dp)
     Box {
-        val glass = LocalLiquidGlassEnabled.current
+        // Preserve the 44dp header slot. Only the outer rim refracts the feed.
         Box(
             Modifier
-                .then(if (glass) Modifier.liquidGlass(backdrop, CircleShape) else Modifier)
-                .clickable { menuOpen = true }
-                .padding(if (glass) 4.dp else 0.dp),
+                .size(44.dp)
+                .then(if (glass) Modifier.liquidGlass(backdrop, CircleShape) else Modifier.clip(CircleShape))
+                .clickable { menuOpen = true },
+            contentAlignment = Alignment.Center,
         ) {
             AccountAvatar(
                 profile = profile,
                 signedIn = signedIn,
                 thumbnailUrl = thumbnailUrl,
-                size = 44.dp,
+                size = if (glass) 36.dp else 44.dp,
                 contentDescription = displayName,
             )
         }
@@ -1221,12 +1224,32 @@ private fun HomeAccountButton(
                 Modifier
                     .widthIn(max = 280.dp)
                     .fillMaxWidth()
-                    .glassPanel(RoundedCornerShape(16.dp)),
-            shape = RoundedCornerShape(16.dp),
-            containerColor = glassMenuColor(),
+                    // One static lens for the whole menu. The header and actions
+                    // keep their normal Material layout and click feedback.
+                    .then(
+                        if (glass && menuOpen) {
+                            Modifier.drawInteractiveGlass(
+                                isDark = LocalIsDarkTheme.current,
+                                backdrop = backdrop,
+                                layer = null,
+                                luminance = { 0.5f },
+                                shape = menuShape,
+                                interaction = null,
+                                blurScale = 2f,
+                                minScrim = 0.45f,
+                                maxScrim = 0.65f,
+                                lensHeight = 8.dp,
+                                lensAmount = 16.dp,
+                            ).background(MenuDefaults.containerColor.copy(alpha = 0.38f), menuShape)
+                        } else {
+                            Modifier
+                        },
+                    ),
+            shape = menuShape,
+            containerColor = if (glass && menuOpen) Color.Transparent else MenuDefaults.containerColor,
         ) {
             Row(
-                modifier = Modifier.then(glassMenuOption()).padding(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -1244,7 +1267,6 @@ private fun HomeAccountButton(
             }
             if (profile != null) {
                 DropdownMenuItem(
-                    modifier = glassMenuOption(),
                     text = { Text("Edit profile", style = typo().bodyMedium) },
                     leadingIcon = { Icon(SimpIcons.Edit, contentDescription = null) },
                     onClick = {
@@ -1254,7 +1276,6 @@ private fun HomeAccountButton(
                 )
             }
             DropdownMenuItem(
-                modifier = glassMenuOption(),
                 text = { Text(stringResource(Res.string.notification), style = typo().bodyMedium) },
                 leadingIcon = { Icon(SimpIcons.Notifications, contentDescription = null) },
                 onClick = {
@@ -1264,7 +1285,6 @@ private fun HomeAccountButton(
             )
             // Where YouTube Music keeps it too: profile picture > Help & feedback.
             DropdownMenuItem(
-                modifier = glassMenuOption(),
                 text = { Text(stringResource(Res.string.help_and_feedback), style = typo().bodyMedium) },
                 leadingIcon = { Icon(SimpIcons.Help, contentDescription = null) },
                 onClick = {
@@ -1273,7 +1293,6 @@ private fun HomeAccountButton(
                 },
             )
             DropdownMenuItem(
-                modifier = glassMenuOption(),
                 text = { Text("My listening insights", style = typo().bodyMedium) },
                 onClick = {
                     menuOpen = false
@@ -1301,7 +1320,7 @@ private fun AccountAvatar(
     val avatarModifier =
         Modifier
             .size(size)
-            .glassPortrait()
+            .clip(CircleShape)
             .then(modifier)
     if (signedIn && !thumbnailUrl.isNullOrBlank()) {
         AsyncImage(
@@ -1423,10 +1442,10 @@ fun SongRowsShelf(
         }
         LazyHorizontalGrid(
             rows = GridCells.Fixed(rows),
-            // Leave space for the raised label and gaps between glass rows.
+            // Rows of 64dp; 56dp on Android, where Home packs tighter (QuickPicksItem pads to match).
             modifier =
                 Modifier
-                    .height(((if (compact) 56.dp else 64.dp) + if (LocalLiquidGlassEnabled.current) 14.dp else 0.dp) * rows)
+                    .height((if (compact) 56.dp else 64.dp) * rows)
                     .mouseDragScroll(lazyListState, snapperFlingBehavior),
             state = lazyListState,
             flingBehavior = snapperFlingBehavior,

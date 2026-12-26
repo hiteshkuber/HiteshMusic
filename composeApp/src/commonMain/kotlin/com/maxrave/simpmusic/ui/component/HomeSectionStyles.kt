@@ -19,9 +19,6 @@
 
 package com.maxrave.simpmusic.ui.component
 
-import com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled
-import com.maxrave.simpmusic.expect.ui.layerBackdrop
-import com.maxrave.simpmusic.expect.ui.rememberBackdrop
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -128,7 +125,6 @@ fun HomeDiscoverSection(
                         .mouseDragScroll(state, flingBehavior),
             ) { index ->
                 val song = songs[index]
-                val lens = if (LocalLiquidGlassEnabled.current) rememberBackdrop(MaterialTheme.colorScheme.surface) else null
                 val info = carouselItemDrawInfo
                 // A neighbour is only brought to the middle; the middle card is the one that plays.
                 val play: () -> Unit = {
@@ -158,9 +154,7 @@ fun HomeDiscoverSection(
                         placeholder = rememberHolderPainter(),
                         error = rememberHolderPainter(),
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                            .then(if (lens != null) Modifier.layerBackdrop(lens) else Modifier)
-                            .hoverZoom(hovered),
+                        modifier = Modifier.fillMaxSize().hoverZoom(hovered),
                     )
                     Box(
                         Modifier
@@ -180,16 +174,7 @@ fun HomeDiscoverSection(
                         Column(
                             Modifier
                                 .align(Alignment.BottomStart)
-                                .padding(start = 20.dp, end = 64.dp, bottom = 20.dp)
-                                .then(
-                                    if (lens != null) {
-                                        Modifier.liquidGlass(lens, RoundedCornerShape(20.dp), interactive = false)
-                                            .background(MaterialTheme.colorScheme.scrim.copy(alpha = 0.38f), RoundedCornerShape(20.dp))
-                                            .padding(horizontal = 12.dp, vertical = 9.dp)
-                                    } else {
-                                        Modifier
-                                    },
-                                ),
+                                .padding(start = 20.dp, end = 64.dp, bottom = 20.dp),
                         ) {
                             Text(
                                 text = song.title,

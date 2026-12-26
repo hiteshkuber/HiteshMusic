@@ -54,6 +54,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Density
@@ -204,7 +205,7 @@ internal inline fun <reified T> GridLibraryPlaylist(
                                         Modifier
                                             .fillMaxWidth()
                                             .aspectRatio(1f)
-                                            .glassDepth(RoundedCornerShape(10.dp), clipWhenDisabled = true)
+                                            .clip(RoundedCornerShape(10.dp))
                                             .angledGradientBackground(
                                                 colors =
                                                     listOf(

@@ -40,6 +40,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.maxrave.simpmusic.ui.component.taste.libraryCardColor
@@ -87,7 +88,7 @@ fun DownloadStatusCard(
         modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 4.dp)
-            .glassDepth(RoundedCornerShape(20.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(20.dp))
             .background(libraryCardColor())
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {

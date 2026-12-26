@@ -19,9 +19,6 @@
 
 package com.maxrave.simpmusic.expect.ui
 
-import com.maxrave.simpmusic.ui.component.glassDialogAction
-import com.maxrave.simpmusic.ui.component.glassPanelColor
-import com.maxrave.simpmusic.ui.component.glassDialogFrame
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -320,26 +317,22 @@ actual fun LoginSyncDialog(onDismiss: () -> Unit) {
     when (step) {
         is Step.Trust -> {
             AlertDialog(
-                modifier = glassDialogFrame(),
-                containerColor = glassPanelColor(),
                 onDismissRequest = ::close,
                 title = { Text(text = stringResource(Res.string.login_sync_trust_title), style = typo().titleSmall) },
                 text = { Text(text = stringResource(Res.string.login_sync_trust_message, step.desktop.name, step.desktop.os)) },
                 confirmButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = viewModel::trust) {
+                    TextButton(onClick = viewModel::trust) {
                         Text(text = stringResource(Res.string.login_sync_trust), color = LocalContentColor.current)
                     }
                 },
                 dismissButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = ::close) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
+                    TextButton(onClick = ::close) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
                 },
             )
         }
 
         is Step.Choose -> {
             AlertDialog(
-                modifier = glassDialogFrame(),
-                containerColor = glassPanelColor(),
                 onDismissRequest = ::close,
                 title = { Text(text = stringResource(Res.string.login_sync_choose_title), style = typo().titleSmall) },
                 text = {
@@ -364,12 +357,12 @@ actual fun LoginSyncDialog(onDismiss: () -> Unit) {
                     }
                 },
                 confirmButton = {
-                    TextButton(modifier = glassDialogAction(), enabled = uiState.selected.isNotEmpty(), onClick = viewModel::send) {
+                    TextButton(enabled = uiState.selected.isNotEmpty(), onClick = viewModel::send) {
                         Text(text = stringResource(Res.string.login_sync_send), color = LocalContentColor.current)
                     }
                 },
                 dismissButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = ::close) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
+                    TextButton(onClick = ::close) { Text(text = stringResource(Res.string.cancel), color = LocalContentColor.current) }
                 },
             )
         }

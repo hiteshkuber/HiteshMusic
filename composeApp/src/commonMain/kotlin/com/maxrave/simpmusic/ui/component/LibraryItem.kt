@@ -48,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -273,7 +274,6 @@ fun LibraryItem(
                                         .padding(horizontal = 10.dp)
                                         .height(300.dp)
                                         .width(170.dp)
-                                        .glassDepth(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
                                         .clickable {
                                             val firstQueue: Track = song.toTrack()
                                             viewModel.setQueueData(
@@ -308,7 +308,9 @@ fun LibraryItem(
                                         modifier =
                                             Modifier
                                                 .fillMaxSize()
-                                                .glassCover(ArtworkShape),
+                                                .clip(
+                                                    ArtworkShape,
+                                                ),
                                     )
                                     Column(
                                         Modifier

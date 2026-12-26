@@ -19,7 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.ui.component.glassDepth
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -220,7 +219,7 @@ fun ListenTogetherSettingsScreen(
                             Modifier
                                 .fillMaxWidth()
                                 .height(50.dp)
-                                .glassDepth(RoundedCornerShape(14.dp), clipWhenDisabled = true)
+                                .clip(RoundedCornerShape(14.dp))
                                 .border(1.dp, MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.20f), RoundedCornerShape(14.dp)),
                         decorationBox = { inner ->
                             Box(
@@ -345,7 +344,7 @@ private fun ServerOption(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .glassDepth(RoundedCornerShape(16.dp), clipWhenDisabled = true)
+                .clip(RoundedCornerShape(16.dp))
                 .then(if (selected) Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.07f)) else Modifier)
                 .border(
                     1.dp,

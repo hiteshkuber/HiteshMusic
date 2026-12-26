@@ -202,7 +202,6 @@ fun SongFullWidthItems(
             modifier =
                 modifier
                     .offset { IntOffset(offsetX.value.roundToInt(), 0) }
-                    .glassRow(forceDark)
                     .background(
                         if (isSelected) seed.copy(alpha = 0.18f) else Color.Transparent,
                     ).combinedClickable(
@@ -318,7 +317,7 @@ fun SongFullWidthItems(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
-                                        .glassCover(ArtworkShape),
+                                        .clip(ArtworkShape),
                             )
                         } else {
                             Text(
@@ -444,7 +443,6 @@ fun SuggestItems(
     Box(
         modifier =
             Modifier
-                .glassRow(forceDark)
                 .clickable {
                     if (onClickListener != null) {
                         onClickListener()
@@ -482,7 +480,7 @@ fun SuggestItems(
                                 Modifier
                                     .wrapContentHeight()
                                     .fillMaxWidth()
-                                    .glassCover(ArtworkShape),
+                                    .clip(ArtworkShape),
                         )
                     }
                 }
@@ -587,7 +585,6 @@ fun PlaylistFullWidthItems(
     Box(
         modifier =
             modifier
-                .glassRow(forceDark)
                 .clickable {
                     onClickListener?.invoke()
                 }.animateContentSize(),
@@ -675,7 +672,7 @@ fun PlaylistFullWidthItems(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .glassCover(ArtworkShape),
+                            .clip(ArtworkShape),
                 )
             }
             Column(
@@ -774,7 +771,6 @@ fun ArtistFullWidthItems(
         }
     Box(
         modifier
-            .glassRow(forceDark)
             .clickable {
                 onClickListener?.invoke()
             },
@@ -803,7 +799,7 @@ fun ArtistFullWidthItems(
                     modifier =
                         Modifier
                             .fillMaxSize()
-                            .glassCover(CircleShape),
+                            .clip(CircleShape),
                 )
             }
             Column(

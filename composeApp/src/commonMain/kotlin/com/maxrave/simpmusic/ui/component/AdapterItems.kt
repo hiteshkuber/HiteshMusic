@@ -19,7 +19,6 @@
 
 package com.maxrave.simpmusic.ui.component
 
-import com.maxrave.simpmusic.ui.theme.LocalLiquidGlassEnabled
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -276,13 +275,14 @@ fun HomeSectionHeader(
                     Modifier
                         .padding(end = 10.dp)
                         .size(36.dp)
-                        .glassCover(CircleShape),
+                        .clip(
+                            CircleShape,
+                        ),
             )
         }
         Column(
             Modifier
-                .weight(1f)
-                .glassCaption(),
+                .weight(1f),
         ) {
             AnimatedVisibility(visible = (data.subtitle != null && data.subtitle != "")) {
                 Text(
@@ -325,7 +325,7 @@ fun SectionHeaderButton(
         TextButton(
             onClick = onClick,
             // Any non-zero minimum here keeps TextButton's own 40dp minimum height from applying.
-            modifier = Modifier.defaultMinSize(minHeight = 1.dp).glassDepth(CircleShape, raised = false),
+            modifier = Modifier.defaultMinSize(minHeight = 1.dp),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 2.dp),
             colors =
                 ButtonDefaults
@@ -649,7 +649,7 @@ fun HomeItemContentPlaylist(
             .then(hoverModifier)
             .wrapContentSize()
             .focusable(true)
-            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(8.dp))
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
@@ -770,7 +770,9 @@ fun HomeItemContentPlaylist(
                     modifier =
                         (if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.size(thumbSize))
                             .aspectRatio(1f)
-                            .glassCover(ArtworkShape).hoverZoom(hovered),
+                            .clip(
+                                ArtworkShape,
+                            ).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -800,8 +802,7 @@ fun HomeItemContentPlaylist(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp)
-                        .glassCaption(),
+                        .padding(top = 8.dp),
             )
             Text(
                 text =
@@ -910,9 +911,8 @@ fun QuickPicksItem(
             Modifier
                 .wrapContentHeight()
                 .width(widthDp - 30.dp)
-                .then(if (LocalLiquidGlassEnabled.current) Modifier.padding(horizontal = 5.dp, vertical = 4.dp) else Modifier)
                 .focusable(true)
-                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+                .clip(RoundedCornerShape(8.dp))
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
@@ -941,7 +941,9 @@ fun QuickPicksItem(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(44.dp)
-                        .glassCover(ArtworkShape),
+                        .clip(
+                            ArtworkShape,
+                        ),
             )
             Column(
                 Modifier
@@ -950,6 +952,9 @@ fun QuickPicksItem(
                     ).align(Alignment.CenterVertically),
                 verticalArrangement = Arrangement.SpaceEvenly,
             ) {
+                // One line + marquee, NOT maxLines = 2: the parent LazyHorizontalGrid uses
+                // GridCells.Fixed(4) over a fixed 256.dp (224.dp on Android), so every cell is exactly 64.dp (56.dp) and a
+                // second title line pushes the artist row out of the cell, where the grid clips it.
                 Text(
                     text = data.title,
                     style = typo().titleSmall,
@@ -960,9 +965,9 @@ fun QuickPicksItem(
                         Modifier
                             .fillMaxWidth()
                             .wrapContentHeight(align = Alignment.CenterVertically)
-                            .padding(bottom = 3.dp)
-                            .glassCaption()
-                            .titleMarquee(
+                            .padding(
+                                bottom = 3.dp,
+                            ).titleMarquee(
                                 iterations = Int.MAX_VALUE,
                                 initialDelayMillis = 2000,
                                 repeatDelayMillis = 2000,
@@ -1032,7 +1037,7 @@ fun HomeItemSong(
                 .then(hoverModifier)
                 .fillMaxSize()
                 .focusable(true)
-                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+                .clip(RoundedCornerShape(8.dp))
                 .combinedClickable(
                     onClick = onClick,
                     onLongClick = onLongClick,
@@ -1069,7 +1074,9 @@ fun HomeItemSong(
                     modifier =
                         Modifier
                             .then(if (fillMaxWidth) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.size(160.dp))
-                            .glassCover(ArtworkShape).hoverZoom(hovered),
+                            .clip(
+                                ArtworkShape,
+                            ).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -1082,8 +1089,7 @@ fun HomeItemSong(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp)
-                        .glassCaption(),
+                        .padding(top = 8.dp),
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AnimatedVisibility(visible = data.isExplicit == true) {
@@ -1142,7 +1148,7 @@ fun HomeItemVideo(
             .then(hoverModifier)
             .fillMaxSize()
             .focusable(true)
-            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(8.dp))
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = onLongClick,
@@ -1173,7 +1179,9 @@ fun HomeItemVideo(
                         Modifier
                             .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier.height(160.dp))
                             .aspectRatio(16f / 9f)
-                            .glassCover(ArtworkShape).hoverZoom(hovered),
+                            .clip(
+                                ArtworkShape,
+                            ).hoverZoom(hovered),
                 )
                 if (onPlay != null) HoverPlayButton(visible = hovered, onClick = onPlay)
             }
@@ -1186,8 +1194,7 @@ fun HomeItemVideo(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp)
-                        .glassCaption(),
+                        .padding(top = 8.dp),
             )
             Row(
                 modifier = textWidth.padding(vertical = 2.dp),
@@ -1260,7 +1267,7 @@ fun HomeItemArtist(
         Modifier
             .fillMaxSize()
             .focusable(true)
-            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(8.dp))
             .clickable {
                 onClick()
             },
@@ -1289,7 +1296,9 @@ fun HomeItemArtist(
                     Modifier
                         .align(Alignment.CenterHorizontally)
                         .then(if (fillMaxWidth) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier.size(160.dp))
-                        .glassCover(CircleShape),
+                        .clip(
+                            CircleShape,
+                        ),
             )
             Text(
                 text = data.title,
@@ -1301,8 +1310,7 @@ fun HomeItemArtist(
                 modifier =
                     textWidth
                         .wrapContentHeight(align = Alignment.CenterVertically)
-                        .padding(top = 8.dp)
-                        .glassCaption(),
+                        .padding(top = 8.dp),
             )
             Text(
                 text = data.description?.takeIf { it.isNotBlank() }.orEmpty(),
@@ -1378,7 +1386,7 @@ fun ItemVideoChart(
         Modifier
             .wrapContentSize()
             .focusable(true)
-            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(8.dp))
             .clickable {
                 onClick()
             },
@@ -1407,7 +1415,9 @@ fun ItemVideoChart(
                         .align(Alignment.CenterHorizontally)
                         .width(280.dp)
                         .height(160.dp)
-                        .glassCover(ArtworkShape),
+                        .clip(
+                            ArtworkShape,
+                        ),
             )
             Row {
                 Text(
@@ -1432,8 +1442,7 @@ fun ItemVideoChart(
                             Modifier
                                 .width(210.dp)
                                 .wrapContentHeight(align = Alignment.CenterVertically)
-                                .padding(top = 10.dp)
-                                .glassCaption(),
+                                .padding(top = 10.dp),
                     )
                     Text(
                         text =
@@ -1477,7 +1486,7 @@ fun ItemArtistChart(
         Modifier
             .wrapContentSize()
             .focusable(true)
-            .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+            .clip(RoundedCornerShape(8.dp))
             .clickable {
                 onClick()
             },
@@ -1518,7 +1527,7 @@ fun ItemArtistChart(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(60.dp)
-                        .glassCover(thumbnailShape),
+                        .clip(thumbnailShape),
             )
             Column(
                 Modifier
@@ -1533,8 +1542,7 @@ fun ItemArtistChart(
                     overflow = TextOverflow.Ellipsis,
                     modifier =
                         Modifier
-                            .wrapContentHeight(align = Alignment.CenterVertically)
-                            .glassCaption(),
+                            .wrapContentHeight(align = Alignment.CenterVertically),
                 )
                 Text(
                     text =
@@ -1579,7 +1587,7 @@ fun ItemTrackChart(
             Modifier
                 .wrapContentSize()
                 .focusable(true)
-                .glassDepth(RoundedCornerShape(8.dp), clipWhenDisabled = true)
+                .clip(RoundedCornerShape(8.dp))
                 .clickable {
                     onClick()
                 },
@@ -1627,7 +1635,9 @@ fun ItemTrackChart(
                     Modifier
                         .align(Alignment.CenterVertically)
                         .size(50.dp)
-                        .glassCover(ArtworkShape),
+                        .clip(
+                            ArtworkShape,
+                        ),
             )
             Column(
                 Modifier
@@ -1646,8 +1656,9 @@ fun ItemTrackChart(
                         Modifier
                             .fillMaxWidth()
                             .wrapContentHeight(align = Alignment.CenterVertically)
-                            .padding(bottom = 3.dp)
-                            .glassCaption(),
+                            .padding(
+                                bottom = 3.dp,
+                            ),
                 )
 
                 Text(

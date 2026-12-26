@@ -149,7 +149,6 @@ internal fun ShareImageSheet(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .glassSharePanel()
                     .background(surfaceBrush)
                     .verticalScroll(rememberScrollState())
                     .windowInsetsPadding(WindowInsets.navigationBars),

@@ -113,7 +113,6 @@ fun PromoBanner(
                     modifier =
                         Modifier
                             .fillMaxWidth()
-                            .glassPanel(MaterialTheme.shapes.extraLarge)
                             .clip(MaterialTheme.shapes.extraLarge)
                             .layerBackdrop(backdrop)
                             .clickable(onClick = onOpen),

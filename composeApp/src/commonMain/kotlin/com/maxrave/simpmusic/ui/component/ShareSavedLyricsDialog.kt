@@ -80,8 +80,6 @@ fun ShareSavedLyricsDialog(
     }
 
     AlertDialog(
-        modifier = glassDialogFrame(),
-        containerColor = glassPanelColor(),
         properties =
             DialogProperties(
                 dismissOnBackPress = false,
@@ -91,7 +89,7 @@ fun ShareSavedLyricsDialog(
             onDismissRequest.invoke()
         },
         confirmButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onDismissRequest.invoke()
                 onConfirm(
                     if (useAnonymous) {
@@ -108,7 +106,7 @@ fun ShareSavedLyricsDialog(
             }
         },
         dismissButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onDismissRequest.invoke()
             }) {
                 Text(

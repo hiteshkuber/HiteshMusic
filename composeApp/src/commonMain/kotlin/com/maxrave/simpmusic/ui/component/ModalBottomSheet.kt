@@ -438,7 +438,7 @@ fun InfoPlayerBottomSheet(
                     modifier = Modifier.wrapContentSize(),
                 ) {
                     Surface(
-                        modifier = Modifier.fillMaxWidth().glassPanel(MaterialTheme.shapes.large),
+                        modifier = Modifier.fillMaxWidth(),
                         shape = MaterialTheme.shapes.large,
                         color = rememberSurfaceDarkColors().container,
                         tonalElevation = AlertDialogDefaults.TonalElevation,
@@ -555,8 +555,7 @@ fun InfoPlayerBottomSheet(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight()
-                        .glassPanel(RectangleShape),
+                        .fillMaxHeight(),
                 shape = RectangleShape,
                 colors = CardDefaults.cardColors().copy(containerColor = rememberSurfaceDarkColors().container),
             ) {
@@ -1188,8 +1187,7 @@ fun QueueBottomSheet(
                 modifier =
                     Modifier
                         .fillMaxWidth()
-                        .fillMaxHeight()
-                        .glassPanel(RectangleShape),
+                        .fillMaxHeight(),
                 shape = RectangleShape,
                 colors = CardDefaults.cardColors().copy(containerColor = rememberSurfaceDarkColors().container),
             ) {
@@ -1606,11 +1604,10 @@ fun NowPlayingBottomSheet(
     if (sleepTimerWarning) {
         SheetTheme {
             AlertDialog(
-                modifier = glassDialogFrame(),
-                containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
+                containerColor = rememberSurfaceDarkColors().container,
                 onDismissRequest = { sleepTimerWarning = false },
                 confirmButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = {
+                    TextButton(onClick = {
                         sleepTimerWarning = false
                         viewModel.onUIEvent(
                             NowPlayingBottomSheetUIEvent.SetSleepTimer(choice = null),
@@ -1620,7 +1617,7 @@ fun NowPlayingBottomSheet(
                     }
                 },
                 dismissButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = { sleepTimerWarning = false }) {
+                    TextButton(onClick = { sleepTimerWarning = false }) {
                         Text(text = stringResource(Res.string.cancel), style = typo().labelSmall)
                     }
                 },
@@ -1637,11 +1634,10 @@ fun NowPlayingBottomSheet(
     pendingDeleteLyrics?.let { delete ->
         SheetTheme {
             AlertDialog(
-                modifier = glassDialogFrame(),
-                containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
+                containerColor = rememberSurfaceDarkColors().container,
                 onDismissRequest = { pendingDeleteLyrics = null },
                 confirmButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = {
+                    TextButton(onClick = {
                         pendingDeleteLyrics = null
                         delete()
                         hideModalBottomSheet()
@@ -1650,7 +1646,7 @@ fun NowPlayingBottomSheet(
                     }
                 },
                 dismissButton = {
-                    TextButton(modifier = glassDialogAction(), onClick = { pendingDeleteLyrics = null }) {
+                    TextButton(onClick = { pendingDeleteLyrics = null }) {
                         Text(text = stringResource(Res.string.cancel), style = typo().labelSmall)
                     }
                 },
@@ -2087,7 +2083,7 @@ fun SheetSurface(
     val backdrop = LocalAppBackdrop.current
     if (!LocalLiquidGlassEnabled.current || backdrop == null) {
         Card(
-            modifier = modifier.glassPanel(flatShape),
+            modifier = modifier,
             shape = flatShape,
             colors = CardDefaults.cardColors().copy(containerColor = color),
             content = tipped,
@@ -2148,7 +2144,6 @@ fun SheetSurface(
             Modifier
                 .padding(start = inset, end = inset, bottom = inset)
                 .then(modifier)
-                .glassDepth(shape, raised = false)
                 // Measured inside the inset, so the reading does not move as the inset does.
                 .onSizeChanged { cardHeightPx = it.height }
                 .drawInteractiveGlass(
@@ -2242,7 +2237,7 @@ fun SheetItemHeader(
                     // 40dp from a 24dp edge centres the artwork on the rows' icon column (20 + 12 + 12),
                     // and the 14dp gap starts the text at 78dp, where every ActionButton label starts.
                     .size(40.dp)
-                    .glassCover(ArtworkShape),
+                    .clip(ArtworkShape),
         )
         Spacer(modifier = Modifier.width(14.dp))
         Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
@@ -2296,7 +2291,6 @@ fun ActionButton(
             Modifier
                 .fillMaxWidth()
                 .wrapContentHeight(Alignment.CenterVertically)
-                .glassRow(false)
                 .then(
                     if (enable) Modifier.clickable { onClick.invoke() } else Modifier.greyScale(),
                 ),
@@ -2343,7 +2337,6 @@ fun CheckBoxActionButton(
         modifier =
             Modifier
                 .wrapContentSize(align = Alignment.Center)
-                .glassRow(false)
                 .clickable {
                     stateChecked = !stateChecked
                     onChangeListener(stateChecked)

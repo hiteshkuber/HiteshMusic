@@ -19,9 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.ui.component.glassMenuShape
-import com.maxrave.simpmusic.ui.component.glassMenuFrame
-import com.maxrave.simpmusic.ui.component.glassMenuColor
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -137,12 +134,7 @@ fun AutoEqPicker(
             )
         }
 
-        DropdownMenu(
-            expanded = open, onDismissRequest = { open = false },
-            modifier = glassMenuFrame(),
-            shape = glassMenuShape(),
-            containerColor = glassMenuColor(),
-        ) {
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             Column(modifier = Modifier.width(320.dp).padding(horizontal = 12.dp)) {
                 OutlinedTextField(
                     value = query,

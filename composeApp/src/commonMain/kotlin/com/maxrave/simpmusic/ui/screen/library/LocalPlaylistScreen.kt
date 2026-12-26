@@ -19,10 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.library
 
-import com.maxrave.simpmusic.ui.component.glassDialogAction
-import com.maxrave.simpmusic.ui.component.glassPanelColor
-import com.maxrave.simpmusic.ui.component.glassDialogFrame
-import com.maxrave.simpmusic.ui.component.glassCover
 import simpmusic.composeapp.generated.resources.playlist
 import com.maxrave.simpmusic.ui.component.share.ShareCardItem
 import androidx.compose.animation.AnimatedVisibility
@@ -778,7 +774,7 @@ fun LocalPlaylistScreen(
                                             modifier =
                                                 Modifier
                                                     .size(280.dp)
-                                                    .glassCover(ArtworkShape),
+                                                    .clip(ArtworkShape),
                                         )
                                         Column(
                                             modifier = Modifier.weight(1f),
@@ -1587,15 +1583,14 @@ fun LocalPlaylistScreen(
     }
     if (showSyncAlertDialog) {
         AlertDialog(
-            modifier = glassDialogFrame(),
-            containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
+            containerColor = rememberSurfaceDarkColors().container,
             titleContentColor = rememberSurfaceDarkColors().content,
             textContentColor = rememberSurfaceDarkColors().content,
             title = { Text(text = stringResource(Res.string.warning)) },
             text = { Text(text = stringResource(Res.string.sync_playlist_warning)) },
             onDismissRequest = { showSyncAlertDialog = false },
             confirmButton = {
-                TextButton(modifier = glassDialogAction(), onClick = {
+                TextButton(onClick = {
                     viewModel.syncPlaylistWithYouTubePlaylist(uiState.id)
                     showSyncAlertDialog = false
                 }) {
@@ -1603,7 +1598,7 @@ fun LocalPlaylistScreen(
                 }
             },
             dismissButton = {
-                TextButton(modifier = glassDialogAction(), onClick = {
+                TextButton(onClick = {
                     showSyncAlertDialog = false
                 }) {
                     Text(text = stringResource(Res.string.cancel))
@@ -1613,15 +1608,14 @@ fun LocalPlaylistScreen(
     }
     if (showUnsyncAlertDialog) {
         AlertDialog(
-            modifier = glassDialogFrame(),
-            containerColor = glassPanelColor(rememberSurfaceDarkColors().container),
+            containerColor = rememberSurfaceDarkColors().container,
             titleContentColor = rememberSurfaceDarkColors().content,
             textContentColor = rememberSurfaceDarkColors().content,
             title = { Text(text = stringResource(Res.string.warning)) },
             text = { Text(text = stringResource(Res.string.unsync_playlist_warning)) },
             onDismissRequest = { showUnsyncAlertDialog = false },
             confirmButton = {
-                TextButton(modifier = glassDialogAction(), onClick = {
+                TextButton(onClick = {
                     viewModel.unsyncPlaylistWithYouTubePlaylist(uiState.id)
                     showUnsyncAlertDialog = false
                 }) {
@@ -1629,7 +1623,7 @@ fun LocalPlaylistScreen(
                 }
             },
             dismissButton = {
-                TextButton(modifier = glassDialogAction(), onClick = {
+                TextButton(onClick = {
                     showUnsyncAlertDialog = false
                 }) {
                     Text(text = stringResource(Res.string.cancel))

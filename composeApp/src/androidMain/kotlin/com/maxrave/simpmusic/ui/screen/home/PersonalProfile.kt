@@ -20,10 +20,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import com.maxrave.simpmusic.ui.component.glassPanelColor
-import com.maxrave.simpmusic.ui.component.glassDialogFrame
-import com.maxrave.simpmusic.ui.component.glassDepth
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -182,8 +178,6 @@ internal actual fun EditPersonalProfile(profile: PersonalProfile, onDismiss: () 
     val busy = saving || (uri != null && portrait == null)
     val draft = PersonalProfile(name.trim(), pet, portrait)
     AlertDialog(
-        modifier = glassDialogFrame(),
-        containerColor = glassPanelColor(),
         onDismissRequest = { if (!saving) onDismiss() },
         title = { Text("Edit profile") },
         text = {
@@ -194,14 +188,13 @@ internal actual fun EditPersonalProfile(profile: PersonalProfile, onDismiss: () 
             ) {
                 ProfileBadge(draft, 88.dp, "Profile preview")
                 TextButton(
-                modifier = Modifier.glassDepth(CircleShape, raised = false),
                     enabled = !busy,
                     onClick = { picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly)) },
                 ) { Text("Choose photo") }
                 OutlinedTextField(
                     value = name,
                     onValueChange = { if (it.length <= 32) name = it },
-                    modifier = Modifier.fillMaxWidth().glassDepth(RoundedCornerShape(12.dp), raised = false),
+                    modifier = Modifier.fillMaxWidth(),
                     label = { Text("Display name") },
                     placeholder = { Text("Local profile") },
                     supportingText = { Text("${name.length}/32") },
@@ -214,7 +207,7 @@ internal actual fun EditPersonalProfile(profile: PersonalProfile, onDismiss: () 
                         row.forEach { animal ->
                             val selected = portrait == null && pet == animal.name
                             Column(
-                                modifier = Modifier.weight(1f).glassDepth(RoundedCornerShape(14.dp), raised = false).selectable(
+                                modifier = Modifier.weight(1f).selectable(
                                     selected = selected,
                                     enabled = !busy,
                                     role = Role.RadioButton,
@@ -245,7 +238,6 @@ internal actual fun EditPersonalProfile(profile: PersonalProfile, onDismiss: () 
         },
         confirmButton = {
             TextButton(
-                modifier = Modifier.glassDepth(CircleShape, raised = false),
                 enabled = !busy,
                 onClick = {
                     saving = true
@@ -268,7 +260,7 @@ internal actual fun EditPersonalProfile(profile: PersonalProfile, onDismiss: () 
             ) { Text("Save") }
         },
         dismissButton = {
-            TextButton(modifier = Modifier.glassDepth(CircleShape, raised = false), enabled = !saving, onClick = onDismiss) { Text("Cancel") }
+            TextButton(enabled = !saving, onClick = onDismiss) { Text("Cancel") }
         },
     )
 }

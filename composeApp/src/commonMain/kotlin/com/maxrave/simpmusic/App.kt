@@ -20,10 +20,6 @@
 
 package com.maxrave.simpmusic
 
-import com.maxrave.simpmusic.ui.component.glassDialogAction
-import com.maxrave.simpmusic.ui.component.glassPanelColor
-import com.maxrave.simpmusic.ui.component.glassDialogFrame
-import com.maxrave.simpmusic.ui.component.glassLighting
 import com.maxrave.simpmusic.ui.tips.TipLayer
 import com.maxrave.simpmusic.ui.tips.FeatureTipCoordinator
 import androidx.compose.animation.AnimatedVisibility
@@ -846,8 +842,7 @@ fun App(
                                                 } else {
                                                     Modifier
                                                 },
-                                            ).hazeSource(hazeState)
-                                                .glassLighting(enabled = !isInFullscreen && !isShowNowPlaylistScreen),
+                                            ).hazeSource(hazeState),
                                     ) {
                                         CompositionLocalProvider(
                                             LocalAppDialogOpen provides appDialogOpen,
@@ -979,8 +974,6 @@ fun App(
                 if (sleepTimerState.isDone) {
                     Logger.w("MainActivity", "Sleep Timer Done: $sleepTimerState")
                     AlertDialog(
-                        modifier = glassDialogFrame(),
-                        containerColor = glassPanelColor(),
                         properties =
                             DialogProperties(
                                 dismissOnBackPress = false,
@@ -990,7 +983,7 @@ fun App(
                             viewModel.stopSleepTimer()
                         },
                         confirmButton = {
-                            TextButton(modifier = glassDialogAction(), onClick = {
+                            TextButton(onClick = {
                                 viewModel.stopSleepTimer()
                             }) {
                                 Text(
@@ -1017,8 +1010,6 @@ fun App(
                 if (shouldShowUpdateDialog) {
                     val response = updateData ?: return@Scaffold
                     AlertDialog(
-                        modifier = glassDialogFrame(),
-                        containerColor = glassPanelColor(),
                         properties =
                             DialogProperties(
                                 dismissOnBackPress = false,
@@ -1030,7 +1021,6 @@ fun App(
                         },
                         confirmButton = {
                             TextButton(
-                                modifier = glassDialogAction(),
                                 onClick = {
                                     shouldShowUpdateDialog = false
                                     viewModel.showedUpdateDialog = false
@@ -1045,7 +1035,6 @@ fun App(
                         },
                         dismissButton = {
                             TextButton(
-                                modifier = glassDialogAction(),
                                 onClick = {
                                     shouldShowUpdateDialog = false
                                     viewModel.showedUpdateDialog = false
@@ -1152,14 +1141,11 @@ fun App(
                         }
                     }
                     AlertDialog(
-                        modifier = glassDialogFrame(),
-                        containerColor = glassPanelColor(),
                         onDismissRequest = {
                             dismissPermissionDialog()
                         },
                         confirmButton = {
                             TextButton(
-                                modifier = glassDialogAction(),
                                 onClick = {
                                     if (showDesktopNotificationPermissionDialog) {
                                         onOpenDesktopNotificationSettings(doNotShowAgain)
@@ -1183,7 +1169,7 @@ fun App(
                         dismissButton =
                             if (showDesktopNotificationPermissionDialog) {
                                 {
-                                    TextButton(modifier = glassDialogAction(), onClick = dismissPermissionDialog) {
+                                    TextButton(onClick = dismissPermissionDialog) {
                                         Text(
                                             stringResource(Res.string.cancel),
                                             style = typo().bodySmall,

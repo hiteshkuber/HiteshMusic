@@ -19,11 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.other
 
-import com.maxrave.simpmusic.ui.component.glassMenuShape
-import com.maxrave.simpmusic.ui.component.glassMenuFrame
-import com.maxrave.simpmusic.ui.component.glassMenuColor
-import com.maxrave.simpmusic.ui.component.glassMenuOption
-import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import simpmusic.composeapp.generated.resources.artist
 import simpmusic.composeapp.generated.resources.share_as_image
@@ -669,14 +664,8 @@ fun ArtistScreen(
                                             IconButton(onClick = { shareMenu = true }) {
                                                 Icon(SimpIcons.IosShare, contentDescription = shareTitle, tint = Color.White)
                                             }
-                                            DropdownMenu(
-                                                expanded = shareMenu, onDismissRequest = { shareMenu = false },
-                                                modifier = glassMenuFrame(),
-                                                shape = glassMenuShape(),
-                                                containerColor = glassMenuColor(),
-                                            ) {
+                                            DropdownMenu(expanded = shareMenu, onDismissRequest = { shareMenu = false }) {
                                                 DropdownMenuItem(
-                                                    modifier = glassMenuOption(),
                                                     text = { Text(stringResource(Res.string.share_link), style = typo().labelSmall) },
                                                     onClick = {
                                                         shareMenu = false
@@ -684,7 +673,6 @@ fun ArtistScreen(
                                                     },
                                                 )
                                                 DropdownMenuItem(
-                                                    modifier = glassMenuOption(),
                                                     text = { Text(stringResource(Res.string.share_as_image), style = typo().labelSmall) },
                                                     onClick = {
                                                         shareMenu = false
@@ -1491,7 +1479,7 @@ private fun YouAndArtistSection(
                     model = song.thumbnails,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.size(40.dp).glassCover(ArtworkShape),
+                    modifier = Modifier.size(40.dp).clip(ArtworkShape),
                 )
                 ArtistYouFact(
                     stringResource(Res.string.artist_you_top_song),

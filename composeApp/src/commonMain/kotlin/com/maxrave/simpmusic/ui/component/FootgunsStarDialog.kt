@@ -71,8 +71,6 @@ fun FootgunsStarDialog(
     // Offline, or GitHub unreachable: drop the banner rather than leave a blank block above the text.
     var bannerFailed by remember { mutableStateOf(false) }
     AlertDialog(
-        modifier = glassDialogFrame(),
-        containerColor = glassPanelColor(),
         properties =
             DialogProperties(
                 dismissOnBackPress = false,
@@ -82,7 +80,7 @@ fun FootgunsStarDialog(
             onDismissRequest.invoke()
         },
         confirmButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onDoneStar.invoke()
                 uriHandler.openUri(FOOTGUNS_REPO_URL)
             }) {
@@ -93,7 +91,7 @@ fun FootgunsStarDialog(
             }
         },
         dismissButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onDismissRequest.invoke()
             }) {
                 Text(

@@ -19,7 +19,6 @@
 
 package com.maxrave.simpmusic.ui.screen.player.content.applemusic
 
-import com.maxrave.simpmusic.ui.component.glassCover
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -446,7 +445,7 @@ internal fun AppleMusicCompactHeader(
             placeholder = rememberHolderPainter(),
             error = rememberHolderPainter(),
             contentDescription = null,
-            modifier = Modifier.size(55.dp).glassCover(ArtworkShape),
+            modifier = Modifier.size(55.dp).clip(ArtworkShape),
         )
         Spacer(modifier = Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {

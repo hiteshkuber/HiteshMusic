@@ -20,7 +20,6 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
-import com.maxrave.simpmusic.ui.component.glassPortrait
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -28,6 +27,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.scale
@@ -57,7 +57,7 @@ internal fun ProfileBadge(
     description: String?,
     modifier: Modifier = Modifier,
 ) {
-    val circle = Modifier.size(diameter).glassPortrait().then(modifier)
+    val circle = Modifier.size(diameter).clip(CircleShape).then(modifier)
     if (profile.photo != null) {
         Image(profile.photo, description, circle, contentScale = ContentScale.Crop)
         return

@@ -46,8 +46,6 @@ fun BlogPromoDialog(
 ) {
     val uriHandler = LocalUriHandler.current
     AlertDialog(
-        modifier = glassDialogFrame(),
-        containerColor = glassPanelColor(),
         properties =
             DialogProperties(
                 dismissOnBackPress = true,
@@ -57,7 +55,7 @@ fun BlogPromoDialog(
             onDismissRequest.invoke()
         },
         confirmButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onVisitBlog.invoke()
                 uriHandler.openUri("https://www.simpmusic.org/blogs")
             }) {
@@ -68,7 +66,7 @@ fun BlogPromoDialog(
             }
         },
         dismissButton = {
-            TextButton(modifier = glassDialogAction(), onClick = {
+            TextButton(onClick = {
                 onDismissRequest.invoke()
             }) {
                 Text(
